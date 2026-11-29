@@ -1,0 +1,96 @@
+{
+  "name": "homicidio_intencional_numero",
+  "title": "Homicidio intencional por país (número de casos)",
+  "description": "Número de casos de homicidio intencional por país de América Latina y el Caribe.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "01",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "1.1.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de asesinato, asesinato por honor, agresión grave que causa la muerte, muerte como resultado de actividades terroristas, asesinato por motivos de dote, feminicidio, infanticidio, homicidio voluntario, ejecuciones extrajudiciales, muertes causadas por el uso excesivo de la fuerza por funcionarios encargados de hacer cumplir la ley u otros funcionarios estatales.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "1.1.1"
+        ],
+        "cuadros": [
+          "1.1.1"
+        ]
+      }
+    },
+    {
+      "marca": "(*)",
+      "texto": "(*): Comprende los delitos de asesinato, homicidio, feminicidio, parricidio e infanticidio.",
+      "aplica_a": {
+        "campo": "pais",
+        "valores": [
+          "BOL"
+        ],
+        "cuadros": [
+          "1.1.1"
+        ]
+      }
+    },
+    {
+      "marca": "Nota:",
+      "texto": "Nota: La información corresponde a los datos más actualizados disponibles por la UNODC",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "1.1.1"
+        ],
+        "cuadros": [
+          "1.1.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "homicidio_intencional_numero",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3474,
+      "hash": "sha256:339a6ed51da267dd8036c599fca56722d7504a5c5ddafbff448a3afc2cb9bcb0",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de casos",
+      "schema": {
+        "fields": [
+          {
+            "name": "pais",
+            "type": "string",
+            "description": "Código ISO 3166-1 alfa-3 del país."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "feminicidios_tasa_100k_por_departamento",
+  "title": "Denuncias por 100 mil habitantes de feminicidio, por departamento",
+  "description": "Denuncias por 100 mil habitantes de feminicidio, por departamento, con el valor nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.1.3.5.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "Nota",
+      "texto": "Nota: A partir de la gestión 2024 el cálculo de la tasa se realizó de acuerdo a la población proyectada del INE, REV 2025.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.3.5.1"
+        ],
+        "cuadros": [
+          "13.1.3.5.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.3.5.1"
+        ],
+        "cuadros": [
+          "13.1.3.5.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "A partir de la gestión 2024 la tasa usa la población proyectada del INE, REV 2025. Hay quiebre de serie respecto de años anteriores.",
+      "aplica_a": {
+        "campo": "valor",
+        "cuadros": [
+          "13.1.3.5.1"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "feminicidios_tasa_100k_por_departamento",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4447,
+      "hash": "sha256:4542ead0329392378a3356c3f74cfdd057badc81bbe3c9d435e9eac2956c391c",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 mil habitantes",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Denuncias por 100 mil habitantes."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila de total de la fuente. No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

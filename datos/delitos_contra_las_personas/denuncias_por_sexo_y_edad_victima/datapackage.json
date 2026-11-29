@@ -1,0 +1,155 @@
+{
+  "name": "denuncias_por_sexo_y_edad_victima",
+  "title": "Número de denuncias de delitos contra las personas, por sexo y grupo de edad de la víctima",
+  "description": "Número de denuncias de delitos contra las personas, por sexo y grupo de edad de la víctima, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "08",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "8.2.1.2.1",
+      "8.2.2.2.1",
+      "8.2.3.2.1",
+      "8.2.4.2.1",
+      "8.2.5.2.1",
+      "8.2.6.2.1",
+      "8.2.7.2.1",
+      "8.2.8.2.1",
+      "8.2.9.2.1"
+    ],
+    "cuadros_derivados": [
+      "8.1.2.1",
+      "8.1.2.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de lesiones gravísimas, lesiones graves y leves.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "8.2.1.2.1",
+          "8.2.2.2.1",
+          "8.2.3.2.1",
+          "8.2.4.2.1",
+          "8.2.5.2.1",
+          "8.2.6.2.1",
+          "8.2.7.2.1",
+          "8.2.8.2.1",
+          "8.2.9.2.1"
+        ],
+        "cuadros": [
+          "8.2.1.2.1",
+          "8.2.2.2.1",
+          "8.2.3.2.1",
+          "8.2.4.2.1",
+          "8.2.5.2.1",
+          "8.2.6.2.1",
+          "8.2.7.2.1",
+          "8.2.8.2.1",
+          "8.2.9.2.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "8.2.1.2.1",
+          "8.2.2.2.1",
+          "8.2.3.2.1",
+          "8.2.4.2.1",
+          "8.2.5.2.1",
+          "8.2.6.2.1",
+          "8.2.7.2.1",
+          "8.2.8.2.1",
+          "8.2.9.2.1"
+        ],
+        "cuadros": [
+          "8.2.1.2.1",
+          "8.2.2.2.1",
+          "8.2.3.2.1",
+          "8.2.4.2.1",
+          "8.2.5.2.1",
+          "8.2.6.2.1",
+          "8.2.7.2.1",
+          "8.2.8.2.1",
+          "8.2.9.2.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "\"Indeterminado\" con `categoria_padre` nulo significa sexo indeterminado sin desglose de edad (algunos cuadros departamentales no desglosan la edad de ese sexo). Para el total nacional de sexo indeterminado y edad indeterminada, sume las filas (Indeterminado, Indeterminado) y (nulo, Indeterminado).",
+      "aplica_a": {
+        "campo": "categoria",
+        "cuadros": [
+          "8.2.1.2.1",
+          "8.2.2.2.1",
+          "8.2.3.2.1",
+          "8.2.4.2.1",
+          "8.2.5.2.1",
+          "8.2.6.2.1",
+          "8.2.7.2.1",
+          "8.2.8.2.1",
+          "8.2.9.2.1"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_sexo_y_edad_victima",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7030,
+      "hash": "sha256:bfc0ef3228f3b403aab2b89d1521d832cee1bc6c34a7039006ca5bd9e17d1eda",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "categoria_padre",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

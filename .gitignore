@@ -8,4 +8,4 @@ __pycache__/
 .datamesh/cache/
 dist/
 build/
-data/raw/
+src/extraccion/descarga/raw/

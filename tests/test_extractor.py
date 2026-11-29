@@ -7,7 +7,7 @@ from pathlib import Path
 import openpyxl
 from openpyxl.styles import Alignment, Font
 
-from obscd.extractor import extract_workbook
+from extraccion.extractor import extract_workbook
 
 
 def _save_wb(wb: openpyxl.Workbook, path: Path) -> Path:

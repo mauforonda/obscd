@@ -1,0 +1,121 @@
+{
+  "name": "densidad_100km2_por_capital",
+  "title": "Denuncias por 100 km² de delitos contra la propiedad, por municipio capital de departamento y El Alto",
+  "description": "Denuncias por 100 km² de delitos contra la propiedad, por municipio capital de departamento y El Alto, con el valor del conjunto de capitales, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.3.8.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Incluye hurto, robo, robo agravado y abigeato, además de robo y robo agravado, de vehículos y motocicletas.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.8.2"
+        ],
+        "cuadros": [
+          "13.3.8.2"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: El cálculo de la tasa se realizó de acuerdo a la superficie en Km2 del Ministerio de la Presidencia - Viceministerio de autonomías.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.8.2"
+        ],
+        "cuadros": [
+          "13.3.8.2"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.8.2"
+        ],
+        "cuadros": [
+          "13.3.8.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "00 en la fila de total = conjunto de las 9 capitales y El Alto; no es el valor nacional.",
+      "aplica_a": {
+        "campo": "departamento",
+        "cuadros": [
+          "13.3.8.2"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "densidad_100km2_por_capital",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5921,
+      "hash": "sha256:15cfa9674e8aad3049528c304d9256d0ab06caab2cd7f6cb422dfbad7d89ff86",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 km²",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 en la fila de total = conjunto de las 9 capitales y El Alto; no es el valor nacional."
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Código de municipio INE, 6 dígitos. Nulo en la fila de total."
+          },
+          {
+            "name": "municipio_nombre",
+            "type": "string",
+            "description": "Nombre del municipio según el catálogo INE. Nulo en la fila de total."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Denuncias por 100 km²."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila de total de la fuente. No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -9,14 +9,17 @@ from pathlib import Path
 
 import openpyxl
 
-from obscd.crawler import DossierFile, save_catalog
-from obscd.pipeline import run_extract
-from obscd.viewer import ViewerDataStore, create_server
+from extraccion.crawler import DossierFile, save_catalog
+from extraccion.pipeline import run_extract
+from extraccion import pipeline
+from extraccion.viewer import ViewerDataStore, create_server
 
 
-def _build_fixture_corpus(data_dir: Path) -> None:
-    raw_ap2 = data_dir / "raw" / "02_alta_connotacion_social"
-    raw_ap13 = data_dir / "raw" / "13_indicadores"
+def _build_fixture_corpus(tmp: Path) -> tuple[Path, Path]:
+    descarga = tmp / "descarga"
+    intermedios = tmp / "intermedios"
+    raw_ap2 = descarga / "raw" / "02_alta_connotacion_social"
+    raw_ap13 = descarga / "raw" / "13_indicadores"
     raw_ap2.mkdir(parents=True, exist_ok=True)
     raw_ap13.mkdir(parents=True, exist_ok=True)
 
@@ -73,14 +76,17 @@ def _build_fixture_corpus(data_dir: Path) -> None:
                 local_path=str(p2),
             ),
         ],
-        data_dir,
+        descarga,
     )
-    run_extract(data_dir)
+    pipeline.DESCARGA = descarga
+    pipeline.INTERMEDIOS = intermedios
+    run_extract()
+    return descarga, intermedios
 
 
 def test_viewer_store_overview_and_sheet_detail(tmp_path: Path) -> None:
-    _build_fixture_corpus(tmp_path)
-    store = ViewerDataStore(tmp_path)
+    descarga, intermedios = _build_fixture_corpus(tmp_path)
+    store = ViewerDataStore(descarga, intermedios)
 
     overview = store.get_overview()
     assert overview["summary"]["total_files"] == 2
@@ -111,8 +117,8 @@ def test_viewer_store_overview_and_sheet_detail(tmp_path: Path) -> None:
 
 
 def test_viewer_http_server_endpoints(tmp_path: Path) -> None:
-    _build_fixture_corpus(tmp_path)
-    server = create_server(tmp_path, host="127.0.0.1", port=0)
+    descarga, intermedios = _build_fixture_corpus(tmp_path)
+    server = create_server(descarga, intermedios, host="127.0.0.1", port=0)
     port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()

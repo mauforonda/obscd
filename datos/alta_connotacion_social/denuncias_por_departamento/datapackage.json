@@ -1,0 +1,96 @@
+{
+  "name": "denuncias_por_departamento",
+  "title": "Número de denuncias de delitos de alta connotación social, por departamento",
+  "description": "Número de denuncias de delitos de alta connotación social, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "02",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "2.1.2"
+    ],
+    "cuadros_derivados": [
+      "13.2.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Los delitos de alta connotación social comprenden las denuncias de delitos de violencia familiar, delitos contra la vida, delitos contra la libertad sexual, trata de personas, delitos conexos y tráfico de personas, delitos contra la libertad, delitos contra las personas, delitos contra la propiedad que incluye robo de vehículos y motocicletas y robo agravado de vehículos y motocicletas, delitos de armas de fuego y avasallamiento.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "2.1.2"
+        ],
+        "cuadros": [
+          "2.1.2"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "2.1.2"
+        ],
+        "cuadros": [
+          "2.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "El cuadro 2.1.2 no se deriva de la suma de los temas 03 a 11. 57 de 63 filas son iguales a la suma de `armas_de_fuego/denuncias_por_municipio`, `avasallamientos/denuncias_por_municipio`, `delitos_contra_la_libertad/denuncias_por_municipio`, `delitos_contra_la_libertad_sexual/denuncias_por_municipio`, `delitos_contra_la_propiedad/denuncias_por_departamento`, `delitos_contra_la_vida/denuncias_por_municipio`, `delitos_contra_las_personas/denuncias_por_municipio`, `trata_personas/denuncias_por_municipio`, `violencia_familiar/denuncias_por_municipio`. No coinciden (año, departamento: valor de la fuente frente a suma del detalle): 2025, Cochabamba: 12.483 frente a 12.478; 2025, La Paz: 17.192 frente a 17.179; 2025, Oruro: 1.640 frente a 1.636; 2025, Potosí: 3.786 frente a 3.784; 2025, Santa Cruz: 28.150 frente a 28.112; 2025, Tarija: 5.141 frente a 5.139. Por eso se publica el cuadro de la fuente.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "2.1.2"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_departamento",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3666,
+      "hash": "sha256:19b9713f90abf03df1d29f0b30220187040e5cce7b52ab185a5623b3ff18fb32",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "name": "denuncias_por_dia_semana_y_hora",
+  "title": "Número de denuncias de trata de personas, delitos conexos y tráfico de personas, por día de la semana y hora del hecho",
+  "description": "Número de denuncias de trata de personas, delitos conexos y tráfico de personas, por día de la semana y hora del hecho, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "06",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "6.2.1.1.4",
+      "6.2.2.1.4",
+      "6.2.3.1.4",
+      "6.2.4.1.4",
+      "6.2.5.1.4",
+      "6.2.6.1.4",
+      "6.2.7.1.4",
+      "6.2.8.1.4",
+      "6.2.9.1.4"
+    ],
+    "cuadros_derivados": [
+      "6.1.1.5"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de trata de personas, pornografía, proxenetismo, tráfico de personas, violencia sexual comercial.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ],
+        "cuadros": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: Los casos de denuncias de trata de personas pueden incluir las denuncias de personas desaparecidas registradas en la Policía Boliviana.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ],
+        "cuadros": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ],
+        "cuadros": [
+          "6.2.1.1.4",
+          "6.2.2.1.4",
+          "6.2.3.1.4",
+          "6.2.4.1.4",
+          "6.2.5.1.4",
+          "6.2.6.1.4",
+          "6.2.7.1.4",
+          "6.2.8.1.4",
+          "6.2.9.1.4"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "denuncias_por_dia_semana_y_hora",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 6639,
+      "hash": "sha256:8928bf54f65a055ddb60cd208e9920953a0f798c6e6efbffb7ac6a78ed493982",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "categoria_padre",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

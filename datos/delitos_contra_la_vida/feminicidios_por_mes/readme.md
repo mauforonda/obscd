@@ -1,0 +1,90 @@
+---
+type: dataset
+title: Número de denuncias de feminicidio, por mes
+description: Número de denuncias de feminicidio, por mes, a nivel nacional, en Bolivia (2019–2025).
+tags:
+- seguridad-ciudadana
+- denuncias
+- delitos-contra-la-vida
+- feminicidio
+- mes
+skos:
+- http://www.wikidata.org/entity/Q750
+- https://schema.org/GovernmentData
+dimensions:
+- departamento
+- mes
+- anio
+spatial:
+  country: BO
+  granularity: country
+temporal:
+  start: 2019-01-01T00:00:00Z
+  end: 2025-12-31T23:59:59Z
+  frequency: monthly
+contracts:
+- type: datapackage
+  path: ./datapackage.json
+lineage:
+  sources:
+  - url: https://obscd.mingobierno.gob.bo/node/350
+  transformations:
+  - tool: src/publicacion/temas.py
+    type: python_script
+    hash: sha256:a7aed9679c23b5327530ede9b7d588afba1286f838cf021f3a280ee415c9ad89
+  version: 1.0.0
+  updated_at: '2026-11-28T00:00:00Z'
+---
+
+# Número de denuncias de feminicidio, por mes
+
+## Qué es
+
+Número de denuncias de feminicidio, por mes, a nivel nacional, en Bolivia (2019–2025).
+
+| | |
+| --- | --- |
+| Años | 2019–2025 |
+| Filas | 84 |
+| Frecuencia | Mensual |
+| Unidad | Número de denuncias de feminicidio |
+| Cuadros de origen | `4.3.1.2` |
+
+Definiciones de la fuente:
+
+- (p): Preliminar
+
+
+
+## Cómo usar
+
+| Columna | Tipo | Descripción |
+| --- | --- | --- |
+| `departamento` | string | Código INE de departamento, 2 dígitos. 00 = nacional. |
+| `mes` | integer | Mes del año, de 1 a 12. |
+| `anio` | integer | Año de la observación. |
+| `preliminar` | boolean | Verdadero si el año es preliminar. |
+| `valor` | integer | Número de denuncias de feminicidio. |
+| `cuadro` | string | Código del cuadro de origen en la fuente. |
+
+Las consultas siguientes se ejecutan desde la carpeta del paquete.
+
+### Valores nacionales por mes
+
+```sql
+SELECT anio, mes, sum(valor) AS denuncias
+FROM 'dataset.parquet'
+GROUP BY anio, mes
+ORDER BY anio, mes;
+```
+
+El total de cada cuadro de la fuente es la suma de sus filas en este paquete; no se publica como fila.
+
+## De dónde viene
+
+Fuente: Observatorio Boliviano de Seguridad Ciudadana (OBSCD), E-Dossier. https://obscd.mingobierno.gob.bo/node/350
+
+Fecha de generación: 2026-11-28T00:00:00Z. El hash del parquet, los cuadros de origen y las notas están en `datapackage.json`.
+
+Documentación: [conceptos](../../conceptos/index.md), [metodología](../../../docs/metodologia.md), [trazabilidad](../../../mantenimiento/trazabilidad.md) y [cruces entre paquetes](../../../docs/cruces/index.md).
+

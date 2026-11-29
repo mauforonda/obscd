@@ -1,0 +1,101 @@
+{
+  "name": "densidad_100km2_por_departamento",
+  "title": "Denuncias por 100 km² de delitos contra las personas, por departamento",
+  "description": "Denuncias por 100 km² de delitos contra las personas, por departamento, con el valor nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.3.7.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de lesiones gravísimas, lesiones graves y leves.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.7.1"
+        ],
+        "cuadros": [
+          "13.3.7.1"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: El cálculo de la tasa se realizó de acuerdo a la superficie en Km2 del Ministerio de la Presidencia - Viceministerio de autonomías.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.7.1"
+        ],
+        "cuadros": [
+          "13.3.7.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.7.1"
+        ],
+        "cuadros": [
+          "13.3.7.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "densidad_100km2_por_departamento",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4471,
+      "hash": "sha256:6e3879ffd5a9c4ebf4424d7c6a79b435ae700fcec3c1ce3a36e04e309d573ad7",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 km²",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Denuncias por 100 km²."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila de total de la fuente. No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

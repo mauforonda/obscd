@@ -1,0 +1,106 @@
+{
+  "name": "denuncias_por_sexo_y_edad_victima_nacional",
+  "title": "Número de denuncias de delitos contra la propiedad, por sexo y grupo de edad de la víctima (total nacional)",
+  "description": "Número de denuncias de delitos contra la propiedad, por sexo y grupo de edad de la víctima, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "09",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "9.1.2.2"
+    ],
+    "cuadros_derivados": [
+      "9.1.2.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Incluye hurto, robo, robo agravado y abigeato, además de robo y robo agravado, de vehículos y motocicletas.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "9.1.2.2"
+        ],
+        "cuadros": [
+          "9.1.2.2"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "9.1.2.2"
+        ],
+        "cuadros": [
+          "9.1.2.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "La fuente no publica cuadros departamentales de Chuquisaca en el apartado 09. Por eso el cuadro nacional 9.1.2.2 no es la suma de `denuncias_por_sexo_y_edad_victima` y se publica aparte. No lo sume con el paquete departamental.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "9.1.2.2"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_sexo_y_edad_victima_nacional",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5232,
+      "hash": "sha256:b6ab71307859d190b2eb98add1025affde87a3eb83d8de50a19656e946bc8e91",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional."
+          },
+          {
+            "name": "categoria_padre",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

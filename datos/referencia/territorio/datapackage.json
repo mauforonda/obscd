@@ -1,0 +1,100 @@
+{
+  "name": "territorio",
+  "title": "Territorio de Bolivia (departamentos y municipios)",
+  "description": "Códigos INE de departamento y municipio, código ISO 3166-2 BO del departamento, capitales y nombres de municipio de la fuente OBSCD. Diccionario de municipios con códigos basados en el censo de población y vivienda 2024 del INE.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "archivos": [
+      {
+        "path": "src/publicacion/insumos/municipios.csv",
+        "sha256": "6a1ce4db611db35117f49c6ba40f2816d3a20d191de1e9c7ab959e057a046f75"
+      },
+      {
+        "path": "src/publicacion/insumos/municipios_obscd.csv",
+        "sha256": "9324a71bcd6b44d7ebeb583c19ac9cb0e70e88a1032e42040f4273d885ba1488"
+      }
+    ]
+  },
+  "x-definiciones": [],
+  "x-observaciones": [
+    {
+      "texto": "Hay una fila por municipio del catálogo y una fila dd9999 por departamento. Las columnas de departamento se repiten en cada fila. Para la lista de departamentos, use SELECT DISTINCT."
+    },
+    {
+      "texto": "Los cuadros de \"municipios capitales de departamento y El Alto\" de la fuente tienen las 9 capitales (`es_capital`) y El Alto (020105)."
+    },
+    {
+      "texto": "Los códigos de municipio vienen de `src/publicacion/insumos/municipios.csv`. Diccionario de municipios con códigos basados en el censo de población y vivienda 2024 del INE. Los nombres OBSCD que no coinciden con el catálogo los confirmó el usuario."
+    }
+  ],
+  "resources": [
+    {
+      "name": "territorio",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 13977,
+      "hash": "sha256:71aa77d8553ca88fe18f0558d10f19915924e57c0cb4ed658295451957154a04",
+      "x-policy": "allow_all",
+      "x-unidad": "",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. Es la llave `departamento` de los paquetes. El código 00 (nacional) no tiene fila."
+          },
+          {
+            "name": "departamento_nombre",
+            "type": "string",
+            "description": "Nombre del departamento."
+          },
+          {
+            "name": "departamento_iso",
+            "type": "string",
+            "description": "Código ISO 3166-2:BO del departamento (por ejemplo, BO-H)."
+          },
+          {
+            "name": "departamento_uri",
+            "type": "string",
+            "description": "Entidad de Wikidata del departamento."
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Código INE de municipio, 6 dígitos. Es la llave `municipio` de los paquetes. Los que terminan en 9999 son \"Resto de municipios\" del departamento (código no estándar)."
+          },
+          {
+            "name": "municipio_nombre",
+            "type": "string",
+            "description": "Nombre del municipio según el catálogo de municipios (`src/publicacion/insumos/municipios.csv`)."
+          },
+          {
+            "name": "es_capital",
+            "type": "boolean",
+            "description": "Verdadero en la capital del departamento (9 municipios). El Alto (020105) no es capital."
+          },
+          {
+            "name": "es_resto",
+            "type": "boolean",
+            "description": "Verdadero en las filas dd9999 (\"Resto de municipios\")."
+          },
+          {
+            "name": "municipio_obscd",
+            "type": "string",
+            "description": "Nombre del municipio tal como aparece en los cuadros OBSCD. Nulo si la fuente no lo nombra. Con `departamento` forma la llave del diccionario de municipios."
+          },
+          {
+            "name": "verificacion",
+            "type": "string",
+            "description": "Cómo se resolvió el código del nombre OBSCD (nombre exacto o confirmación del usuario) y fecha. Nulo si la fuente no nombra el municipio."
+          }
+        ],
+        "primaryKey": [
+          "municipio"
+        ]
+      }
+    }
+  ]
+}

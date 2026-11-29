@@ -1,0 +1,73 @@
+{
+  "name": "delitos",
+  "title": "Taxonomía de delitos",
+  "description": "Delitos, grupos de delitos y tipos de violencia de la fuente, con la etiqueta normalizada que usan los paquetes en `categoria` y `categoria_padre`.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "archivos": [
+      {
+        "path": "mantenimiento/intermedios/dimensiones/dim_delitos.parquet",
+        "sha256": "0c4e80360bc098e65ccda0935f0587f5f0d82844a6e03992afb041aff5851c27"
+      },
+      {
+        "path": "mantenimiento/intermedios/obscd_dossier.parquet",
+        "sha256": "382f7c3ab8b49b2cee21814a6a73cf5215f531c8aeb6a9bad5372ce16aefb4ce"
+      }
+    ]
+  },
+  "x-definiciones": [],
+  "x-observaciones": [
+    {
+      "texto": "Una categoría puede tener varios nombres en la fuente (por ejemplo, \"Feminicidio\" y \"Feminicidio(1)\"). Hay una fila por pareja (categoría, nombre de la fuente)."
+    },
+    {
+      "texto": "Las filas de total de la fuente no están en la tabla. En los paquetes de tasas, la fila de total tiene `categoria = 'Total'`."
+    }
+  ],
+  "resources": [
+    {
+      "name": "delitos",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 12572,
+      "hash": "sha256:3ea92388c20ade2649c87acb3afccf800c3fe43ca534ad4f1c7c5fabe68d31ba",
+      "x-policy": "allow_all",
+      "x-unidad": "",
+      "schema": {
+        "fields": [
+          {
+            "name": "delito",
+            "type": "string",
+            "description": "Identificador del concepto (por ejemplo, DELITO:ABIGEATO o GRUPO_DELITO:...)."
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "description": "delito, grupo_delitos o tipo_violencia."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada, igual a `categoria` (o `categoria_padre` en `otros_delitos/denuncias_por_delito`) de los paquetes."
+          },
+          {
+            "name": "nombre_fuente",
+            "type": "string",
+            "description": "Etiqueta tal como aparece en el cuadro de la fuente, con marcas de nota y mayúsculas originales."
+          },
+          {
+            "name": "concepto_uri",
+            "type": "string",
+            "description": "URI del concepto (Wikidata o vocabulario del proyecto)."
+          }
+        ],
+        "primaryKey": [
+          "categoria",
+          "nombre_fuente"
+        ]
+      }
+    }
+  ]
+}

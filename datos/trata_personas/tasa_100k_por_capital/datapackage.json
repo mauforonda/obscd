@@ -1,0 +1,130 @@
+{
+  "name": "tasa_100k_por_capital",
+  "title": "Denuncias por 100 mil habitantes de trata de personas, delitos conexos y tráfico de personas, por municipio capital de departamento y El Alto",
+  "description": "Denuncias por 100 mil habitantes de trata de personas, delitos conexos y tráfico de personas, por municipio capital de departamento y El Alto, con el valor del conjunto de capitales, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.1.5.3"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de trata de personas, pornografía, proxenetismo, tráfico de personas, violencia sexual comercial.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.5.3"
+        ],
+        "cuadros": [
+          "13.1.5.3"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: A partir de la gestión 2024 el cálculo de la tasa se realizó de acuerdo a la población proyectada del INE, REV 2025.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.5.3"
+        ],
+        "cuadros": [
+          "13.1.5.3"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.5.3"
+        ],
+        "cuadros": [
+          "13.1.5.3"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "00 en la fila de total = conjunto de las 9 capitales y El Alto; no es el valor nacional.",
+      "aplica_a": {
+        "campo": "departamento",
+        "cuadros": [
+          "13.1.5.3"
+        ]
+      }
+    },
+    {
+      "texto": "A partir de la gestión 2024 la tasa usa la población proyectada del INE, REV 2025. Hay quiebre de serie respecto de años anteriores.",
+      "aplica_a": {
+        "campo": "valor",
+        "cuadros": [
+          "13.1.5.3"
+        ]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "tasa_100k_por_capital",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5921,
+      "hash": "sha256:7b408dac51018bc730ecda90bddb02cc0a925983b4af22054f33e627e88da09c",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 mil habitantes",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 en la fila de total = conjunto de las 9 capitales y El Alto; no es el valor nacional."
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Código de municipio INE, 6 dígitos. Nulo en la fila de total."
+          },
+          {
+            "name": "municipio_nombre",
+            "type": "string",
+            "description": "Nombre del municipio según el catálogo INE. Nulo en la fila de total."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Denuncias por 100 mil habitantes."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila de total de la fuente. No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

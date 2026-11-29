@@ -1,0 +1,102 @@
+{
+  "name": "denuncias_por_delito",
+  "title": "Número de denuncias de trata de personas, delitos conexos y tráfico de personas, por tipo de delito",
+  "description": "Número de denuncias de trata de personas, delitos conexos y tráfico de personas, por tipo de delito, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "06",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "6.2.1.1.2",
+      "6.2.2.1.2",
+      "6.2.3.1.2",
+      "6.2.4.1.2",
+      "6.2.5.1.2",
+      "6.2.6.1.2",
+      "6.2.7.1.2",
+      "6.2.8.1.2",
+      "6.2.9.1.2"
+    ],
+    "cuadros_derivados": [
+      "6.1.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "6.2.1.1.2",
+          "6.2.2.1.2",
+          "6.2.3.1.2",
+          "6.2.4.1.2",
+          "6.2.5.1.2",
+          "6.2.6.1.2",
+          "6.2.7.1.2",
+          "6.2.8.1.2",
+          "6.2.9.1.2"
+        ],
+        "cuadros": [
+          "6.2.1.1.2",
+          "6.2.2.1.2",
+          "6.2.3.1.2",
+          "6.2.4.1.2",
+          "6.2.5.1.2",
+          "6.2.6.1.2",
+          "6.2.7.1.2",
+          "6.2.8.1.2",
+          "6.2.9.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "denuncias_por_delito",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4674,
+      "hash": "sha256:d822f21f51776cc340e9099be502883781496cbf66b672cce649d62c85c8be13",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from obscd.semantics import build_dimension_tables, enrich_dataframe
+from extraccion.semantics import build_dimension_tables, enrich_dataframe
 
 
 def test_unicode_variants_and_footnote_normalization() -> None:

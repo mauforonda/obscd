@@ -1,0 +1,94 @@
+{
+  "name": "unidades",
+  "title": "Unidades de medida de los paquetes",
+  "description": "Unidad de cada paquete publicado, con la unidad que rotula la fuente, el tipo (conteo, tasa, razón o superficie) y si se suma entre filas.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "archivos": [
+      {
+        "path": "datos/*/*/datapackage.json (x-unidad, x-fuente.cuadros)"
+      },
+      {
+        "path": "mantenimiento/intermedios/dimensiones/dim_cuadros.parquet",
+        "sha256": "11a5ec57b624f3854da5e5b7bb0bf39ec2b6b3dc66696c7f9c321584e9ee9c9d"
+      },
+      {
+        "path": "mantenimiento/intermedios/dimensiones/dim_unidades.parquet",
+        "sha256": "7c178a989ce06534437155a6623cce39b139336c43a519774c03e542ff52ed3c"
+      }
+    ]
+  },
+  "x-definiciones": [],
+  "x-observaciones": [
+    {
+      "texto": "La unidad del paquete puede ser distinta de la de la fuente: 13.6.1.1 y 13.7.1.1 dicen \"En número\" y \"En km2\", pero son razones. El cuadro 4.1.2.2 dice \"En porcentaje\", pero son conteos; no se publica, porque se deriva de otro paquete."
+    },
+    {
+      "texto": "Las tasas por habitantes tienen quiebre de serie en 2024 (cambio de la población del denominador). Cada paquete lo dice en `x-observaciones`."
+    },
+    {
+      "texto": "Las denuncias por día (cuadros 13.2, \"Por 365 días\") no tienen paquete: se derivan del conteo dividido por 365."
+    }
+  ],
+  "resources": [
+    {
+      "name": "unidades",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5776,
+      "hash": "sha256:d21095ba34bf831b168ec5da91dbc469c5324c04b6e03a4ac8aba560b346186a",
+      "x-policy": "allow_all",
+      "x-unidad": "",
+      "schema": {
+        "fields": [
+          {
+            "name": "unidad",
+            "type": "string",
+            "description": "Unidad del paquete (`x-unidad` en su datapackage.json). Es el rótulo que muestra el readme.md."
+          },
+          {
+            "name": "unidad_fuente",
+            "type": "string",
+            "description": "Unidad que rotula la fuente en sus cuadros."
+          },
+          {
+            "name": "tipo",
+            "type": "string",
+            "description": "conteo (número de casos), tasa (por habitantes), superficie (por km²) o razón (por unidad de infraestructura policial)."
+          },
+          {
+            "name": "denominador",
+            "type": "string",
+            "description": "Denominador de la unidad. Nulo en los conteos."
+          },
+          {
+            "name": "aditiva",
+            "type": "boolean",
+            "description": "Verdadero si los valores se suman entre filas. Las tasas, superficies y razones no se suman entre territorios."
+          },
+          {
+            "name": "unidad_fuente_uri",
+            "type": "string",
+            "description": "URI de la unidad de la fuente (QUDT o vocabulario del proyecto)."
+          },
+          {
+            "name": "paquetes",
+            "type": "integer",
+            "description": "Número de paquetes publicados con esta pareja de unidades."
+          },
+          {
+            "name": "cuadros",
+            "type": "integer",
+            "description": "Número de cuadros de la fuente con esta pareja de unidades."
+          }
+        ],
+        "primaryKey": [
+          "unidad",
+          "unidad_fuente"
+        ]
+      }
+    }
+  ]
+}

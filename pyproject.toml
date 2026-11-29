@@ -25,13 +25,13 @@ dev = [
 ]
 
 [project.scripts]
-obscd-etl = "obscd.cli:main"
+obscd-etl = "extraccion.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-obscd = ["static/*.html"]
+extraccion = ["static/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -44,5 +44,3 @@ target-version = "py310"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
-[tool.ruff.lint.per-file-ignores]
-"src/obscd/okf_builder.py" = ["E501"]

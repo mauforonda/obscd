@@ -1,0 +1,131 @@
+{
+  "name": "denuncias_por_temperancia_victima",
+  "title": "Número de denuncias de delitos contra la vida, por temperancia de la víctima",
+  "description": "Número de denuncias de delitos contra la vida, por temperancia de la víctima, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "04",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "4.2.1.2.2",
+      "4.2.2.2.2",
+      "4.2.3.2.2",
+      "4.2.4.2.2",
+      "4.2.5.2.2",
+      "4.2.6.2.2",
+      "4.2.7.2.2",
+      "4.2.8.2.2",
+      "4.2.9.2.2"
+    ],
+    "cuadros_derivados": [
+      "4.1.2.3"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de asesinato, homicidio, feminicidio, parricidio e infanticidio.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "4.2.1.2.2",
+          "4.2.2.2.2",
+          "4.2.3.2.2",
+          "4.2.4.2.2",
+          "4.2.5.2.2",
+          "4.2.6.2.2",
+          "4.2.7.2.2",
+          "4.2.8.2.2",
+          "4.2.9.2.2"
+        ],
+        "cuadros": [
+          "4.2.1.2.2",
+          "4.2.2.2.2",
+          "4.2.3.2.2",
+          "4.2.4.2.2",
+          "4.2.5.2.2",
+          "4.2.6.2.2",
+          "4.2.7.2.2",
+          "4.2.8.2.2",
+          "4.2.9.2.2"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "4.2.1.2.2",
+          "4.2.2.2.2",
+          "4.2.3.2.2",
+          "4.2.4.2.2",
+          "4.2.5.2.2",
+          "4.2.6.2.2",
+          "4.2.7.2.2",
+          "4.2.8.2.2",
+          "4.2.9.2.2"
+        ],
+        "cuadros": [
+          "4.2.1.2.2",
+          "4.2.2.2.2",
+          "4.2.3.2.2",
+          "4.2.4.2.2",
+          "4.2.5.2.2",
+          "4.2.6.2.2",
+          "4.2.7.2.2",
+          "4.2.8.2.2",
+          "4.2.9.2.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "denuncias_por_temperancia_victima",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4530,
+      "hash": "sha256:e8aed28935b0392623cf381500dc1ae53d2b8f76fc1fc0c04f84aa21a6f37444",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

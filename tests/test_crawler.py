@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from obscd.crawler import (
+from extraccion.crawler import (
     crawl_dossier,
     parse_apartados,
     parse_spreadsheet_links,

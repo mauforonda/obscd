@@ -1,0 +1,100 @@
+{
+  "name": "denuncias_por_delito",
+  "title": "Número de denuncias de delitos de armas de fuego, por tipo de delito",
+  "description": "Número de denuncias de delitos de armas de fuego, por tipo de delito, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "10",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "10.2.1.1.2",
+      "10.2.2.1.2",
+      "10.2.3.1.2",
+      "10.2.4.1.2",
+      "10.2.5.1.2",
+      "10.2.6.1.2",
+      "10.2.7.1.2",
+      "10.2.8.1.2",
+      "10.2.9.1.2"
+    ],
+    "cuadros_derivados": [
+      "10.1.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "10.2.1.1.2",
+          "10.2.2.1.2",
+          "10.2.3.1.2",
+          "10.2.4.1.2",
+          "10.2.5.1.2",
+          "10.2.6.1.2",
+          "10.2.7.1.2",
+          "10.2.8.1.2"
+        ],
+        "cuadros": [
+          "10.2.1.1.2",
+          "10.2.2.1.2",
+          "10.2.3.1.2",
+          "10.2.4.1.2",
+          "10.2.5.1.2",
+          "10.2.6.1.2",
+          "10.2.7.1.2",
+          "10.2.8.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "denuncias_por_delito",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4470,
+      "hash": "sha256:33bd353e87db546b1483f7c749818c6128d675488b45ab9d3fda9b15a59223b9",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos."
+          },
+          {
+            "name": "categoria",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "preliminar",
+            "type": "boolean",
+            "description": "Verdadero si el año es preliminar."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}
