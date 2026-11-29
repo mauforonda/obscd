@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 from publicacion.municipios import DICCIONARIO
-from publicacion.paquetes import DATOS, DEPARTAMENTOS, ROOT
+from publicacion.paquetes import APARTADOS, leer_archivo_interno, DATOS, DEPARTAMENTOS, ROOT
 from publicacion.referencia import CAPITALES, EL_ALTO, ISO_3166_2, DOCS, MANTENIMIENTO, TOTAL_FILAS, paquetes_publicados
 from publicacion.temas import Evaluador, igual
 from publicacion.validacion import validate_okf_bundle
@@ -20,12 +20,12 @@ REF = DATOS / "referencia"
 
 @pytest.fixture(scope="module")
 def territorio() -> pd.DataFrame:
-    return pd.read_parquet(REF / "territorio" / "dataset.parquet")
+    return leer_archivo_interno(REF / "territorio" / "dataset.parquet")
 
 
 @pytest.fixture(scope="module")
 def publicados() -> dict[str, pd.DataFrame]:
-    return {r: pd.read_parquet(DATOS / r / "dataset.parquet") for r in paquetes_publicados()}
+    return {r: leer_archivo_interno(APARTADOS / r / "dataset.parquet") for r in paquetes_publicados()}
 
 
 def test_paquetes_de_referencia_validos() -> None:
@@ -35,7 +35,7 @@ def test_paquetes_de_referencia_validos() -> None:
         rep = validate_okf_bundle(carpeta, packages_root=carpeta)
         assert rep["valid"] and rep["total_warnings"] == 0, rep["issues"]
         pkg = json.loads((carpeta / "datapackage.json").read_text(encoding="utf-8"))
-        df = pd.read_parquet(carpeta / "dataset.parquet")
+        df = leer_archivo_interno(carpeta / "dataset.parquet")
         campos = pkg["resources"][0]["schema"]["fields"]
         assert [f["name"] for f in campos] == list(df.columns), nombre
         assert not df.duplicated(pkg["resources"][0]["schema"]["primaryKey"]).any(), nombre
@@ -91,7 +91,7 @@ def test_codigos_de_los_paquetes_en_territorio(territorio, publicados) -> None:
 
 
 def test_unidades_cubren_los_paquetes(publicados) -> None:
-    u = pd.read_parquet(REF / "unidades" / "dataset.parquet")
+    u = leer_archivo_interno(REF / "unidades" / "dataset.parquet")
     assert set(u.tipo) <= {"conteo", "tasa", "razón", "superficie"}
     assert (u.aditiva == (u.tipo == "conteo")).all()
     assert u.denominador.isna().equals(u.tipo == "conteo")
@@ -105,7 +105,7 @@ def test_unidades_cubren_los_paquetes(publicados) -> None:
 
 
 def test_delitos_cubren_las_categorias(publicados) -> None:
-    d = pd.read_parquet(REF / "delitos" / "dataset.parquet")
+    d = leer_archivo_interno(REF / "delitos" / "dataset.parquet")
     assert d.groupby("categoria").delito.nunique().max() == 1
     assert d.groupby("delito").categoria.nunique().max() == 1
     categorias = set(d.categoria)
@@ -158,9 +158,11 @@ def test_consultas_de_referencias_y_readmes_funcionan(monkeypatch) -> None:
 
 
 def test_enlaces_locales_existen() -> None:
-    docs = [*DOCS.rglob("*.md"), *MANTENIMIENTO.glob("*.md"), *(DATOS / "conceptos").glob("*.md"), *DATOS.glob("*/*/readme.md"),
-            ROOT / "README.md", ROOT / "llms.txt", DATOS / "index.md", DATOS / "log.md", *DATOS.glob("*/index.md")]
-    assert len(list(DATOS.glob("*/index.md"))) >= 15
+    docs = [*DOCS.rglob("*.md"), *MANTENIMIENTO.glob("*.md"), *(DATOS / "conceptos").glob("*.md"),
+            *APARTADOS.glob("*/*/readme.md"), *REF.glob("*/readme.md"),
+            ROOT / "README.md", ROOT / "llms.txt", DATOS / "index.md", DATOS / "log.md",
+            *APARTADOS.glob("*/index.md"), *DATOS.glob("*/index.md")]
+    assert len(list(APARTADOS.glob("*/index.md")) + list(DATOS.glob("*/index.md"))) >= 15
     for doc in docs:
         for destino in re.findall(r"\]\(([^)#]+)\)", doc.read_text(encoding="utf-8")):
             if destino.startswith(("http://", "https://")):

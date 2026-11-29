@@ -5,11 +5,11 @@
 ## Paquete municipal con nombre de departamento y código ISO
 
 ```sql
-SELECT t.departamento_iso, t.departamento_nombre, p.municipio, t.municipio_nombre, p.anio, p.valor
-FROM 'datos/delitos_contra_la_propiedad/denuncias_por_municipio/dataset.parquet' p
+SELECT t.departamento_iso, t.departamento_nombre, p.municipio, t.municipio_nombre, p.anio, p.denuncias
+FROM 'datos/apartados/delitos_contra_la_propiedad/denuncias_por_municipio/dataset.parquet' p
 JOIN 'datos/referencia/territorio/dataset.parquet' t USING (municipio)
 WHERE p.anio = 2024
-ORDER BY p.valor DESC
+ORDER BY p.denuncias DESC
 LIMIT 10;
 ```
 
@@ -20,8 +20,8 @@ WITH departamentos AS (
   SELECT DISTINCT departamento, departamento_nombre, departamento_iso
   FROM 'datos/referencia/territorio/dataset.parquet'
 )
-SELECT d.departamento_nombre, p.anio, p.valor
-FROM 'datos/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' p
+SELECT d.departamento_nombre, p.anio, p.denuncias
+FROM 'datos/apartados/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' p
 JOIN departamentos d USING (departamento)
 ORDER BY p.anio, d.departamento_nombre;
 ```

@@ -4,17 +4,17 @@ Los paquetes con sufijo `_victima` y `_sindicado` del mismo tema y desglose tien
 
 ## Sexo y grupo de edad en violencia familiar, nacional
 
-La fila (nulo, Indeterminado) es sexo indeterminado sin desglose de edad. `coalesce(categoria_padre, 'Indeterminado')` la junta con (Indeterminado, Indeterminado).
+La fila (nulo, Indeterminado) es sexo indeterminado sin desglose de edad. `coalesce(sexo, 'Indeterminado')` la junta con (Indeterminado, Indeterminado).
 
 ```sql
 WITH v AS (
-  SELECT anio, coalesce(categoria_padre, 'Indeterminado') AS sexo, categoria AS edad, sum(valor) AS victimas
-  FROM 'datos/violencia_familiar/denuncias_por_sexo_y_edad_victima/dataset.parquet'
+  SELECT anio, coalesce(sexo, 'Indeterminado') AS sexo, grupo_edad AS edad, sum(denuncias) AS victimas
+  FROM 'datos/apartados/violencia_familiar/denuncias_por_sexo_y_edad_victima/dataset.parquet'
   GROUP BY ALL
 ),
 s AS (
-  SELECT anio, coalesce(categoria_padre, 'Indeterminado') AS sexo, categoria AS edad, sum(valor) AS sindicados
-  FROM 'datos/violencia_familiar/denuncias_por_sexo_y_edad_sindicado/dataset.parquet'
+  SELECT anio, coalesce(sexo, 'Indeterminado') AS sexo, grupo_edad AS edad, sum(denuncias) AS sindicados
+  FROM 'datos/apartados/violencia_familiar/denuncias_por_sexo_y_edad_sindicado/dataset.parquet'
   GROUP BY ALL
 )
 SELECT anio, sexo, edad, victimas, sindicados
@@ -26,11 +26,11 @@ ORDER BY sexo, edad;
 ## Temperancia de la víctima y del sindicado
 
 ```sql
-SELECT anio, categoria, v.valor AS victimas, s.valor AS sindicados
-FROM (SELECT anio, categoria, sum(valor) AS valor
-      FROM 'datos/violencia_familiar/denuncias_por_temperancia_victima/dataset.parquet' GROUP BY ALL) v
-JOIN (SELECT anio, categoria, sum(valor) AS valor
-      FROM 'datos/violencia_familiar/denuncias_por_temperancia_sindicado/dataset.parquet' GROUP BY ALL) s
-USING (anio, categoria)
-ORDER BY anio, categoria;
+SELECT anio, temperancia, v.denuncias AS victimas, s.denuncias AS sindicados
+FROM (SELECT anio, temperancia, sum(denuncias) AS denuncias
+      FROM 'datos/apartados/violencia_familiar/denuncias_por_temperancia_victima/dataset.parquet' GROUP BY ALL) v
+JOIN (SELECT anio, temperancia, sum(denuncias) AS denuncias
+      FROM 'datos/apartados/violencia_familiar/denuncias_por_temperancia_sindicado/dataset.parquet' GROUP BY ALL) s
+USING (anio, temperancia)
+ORDER BY anio, temperancia;
 ```

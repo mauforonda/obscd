@@ -17,12 +17,12 @@ Tabla de referencia: [`referencia/delitos`](../referencia/delitos/readme.md).
 ## Tipos
 
 - **delito**: tipo penal (por ejemplo, Feminicidio, Robo agravado). Paquetes `*_por_delito`.
-- **grupo_delitos**: grupo de tipos penales (por ejemplo, Delitos contra la propiedad). Paquetes `*_por_grupo_de_delitos` y `categoria_padre` de `otros_delitos/denuncias_por_delito`.
+- **grupo_delito**: grupo de tipos penales (por ejemplo, Delitos contra la propiedad). Paquetes `*_por_grupo_de_delitos`; en `otros_delitos/denuncias_por_delito` es la columna de primer nivel.
 - **tipo_violencia**: tipo de violencia de la Ley N° 348 (violencia familiar). Paquete `violencia_familiar/denuncias_por_tipo_de_violencia`.
 
 ## Normalización
 
-La etiqueta de los paquetes (`categoria`) es la de la fuente con estos cambios:
+La etiqueta de la columna del desglose (`delito`, `grupo_delito`) es la de la fuente con estos cambios:
 
 - Se quitan las marcas de nota: `Feminicidio(1)` → `Feminicidio`. La nota está en `x-definiciones` del paquete.
 - Se unifican mayúsculas y la forma Unicode: `Robo Agravado` y `Robo agravado` → `Robo agravado`.

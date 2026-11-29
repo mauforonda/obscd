@@ -1,0 +1,117 @@
+{
+  "name": "denuncias_por_dia_semana_y_hora",
+  "title": "Número de denuncias de delitos de armas de fuego, por día de la semana y hora del hecho",
+  "description": "Número de denuncias de delitos de armas de fuego, por día de la semana y hora del hecho, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "10",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "10.1.1.5"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de tenencia y porte o portación Ilícita; tráfico ilícito de armas, tenencia, porte o portación y uso de armas no convencionales.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "10.1.1.5"
+        ],
+        "cuadros": [
+          "10.1.1.5"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "10.1.1.5"
+        ],
+        "cuadros": [
+          "10.1.1.5"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_dia_semana_y_hora",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4436,
+      "hash": "sha256:abe4647e46594da4c01f6f0df12e841ee1ecaae7878e44e6217d8a88e6156394",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "dia_semana",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior.",
+            "constraints": {
+              "enum": [
+                "Domingo",
+                "Indeterminado",
+                "Jueves",
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Sábado",
+                "Viernes"
+              ]
+            }
+          },
+          {
+            "name": "hora",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "00:00 - 05:59",
+                "06:00 - 11:59",
+                "12:00 - 17:59",
+                "18:00 - 23:59",
+                "Indeterminado"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "name": "densidad_100km2_por_grupo_de_delitos",
+  "title": "Denuncias por 100 km² de delitos de alta connotación social, por grupo de delitos",
+  "description": "Denuncias por 100 km² de delitos de alta connotación social, por grupo de delitos, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.3.1.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Incluye hurto, robo, robo agravado y abigeato, además de robo y robo agravado, de vehículos y motocicletas.",
+      "aplica_a": {
+        "campo": "grupo_delito",
+        "valores": [
+          "Delitos contra la propiedad"
+        ],
+        "cuadros": [
+          "13.3.1.1"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: El cálculo de la tasa se realizó de acuerdo a la superficie en Km2 del Ministerio de la Presidencia - Viceministerio de autonomías.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.1.1"
+        ],
+        "cuadros": [
+          "13.3.1.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.3.1.1"
+        ],
+        "cuadros": [
+          "13.3.1.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "Las tasas por categoría usan el mismo denominador. El total de la fuente es la suma de las categorías del mismo año y no se publica como fila.",
+      "aplica_a": {
+        "campo": "grupo_delito",
+        "cuadros": [
+          "13.3.1.1"
+        ]
+      }
+    },
+    {
+      "texto": "En la fuente, las tasas de «Delitos contra la vida» y «Trata de personas, delitos conexos y tráfico de personas» están intercambiadas en todos los años (2019–2025): el valor publicado para cada grupo corresponde al otro. Las denuncias de `denuncias_por_grupo_de_delitos` coinciden con los conteos de la fuente. Para el total nacional de esos dos grupos use `delitos_contra_la_vida/densidad_1000km2_por_departamento` y `trata_personas/densidad_1000km2_por_departamento` (fila `departamento = '00'`, por 1.000 km²).",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "13.3.1.1"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "densidad_100km2_por_grupo_de_delitos",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4261,
+      "hash": "sha256:3de567b0711f70e7353682293f7848c9ea1c8e18f233f7aec91120125bab57eb",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 km²",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "grupo_delito",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "Delito de avasallamiento",
+                "Delitos contra la libertad",
+                "Delitos contra la libertad sexual",
+                "Delitos contra la propiedad",
+                "Delitos contra la vida",
+                "Delitos contra las personas",
+                "Delitos de armas de fuego",
+                "Trata de personas, delitos conexos y tráfico de personas",
+                "Violencia familiar"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "densidad_100km2",
+            "type": "number",
+            "description": "Denuncias por 100 km²."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

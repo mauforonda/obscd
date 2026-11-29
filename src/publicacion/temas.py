@@ -39,6 +39,8 @@ from publicacion.municipios import (
     municipios_por_cuadro,
 )
 from publicacion.paquetes import (
+    leer_paquete_interno,
+    APARTADOS,
     DATOS,
     DEPARTAMENTOS,
     DEPTO_CODIGO,
@@ -132,6 +134,39 @@ UNIDAD_TEXTO = {
     "densidad_1000km2": "Denuncias por 1.000 km²",
 }
 ADITIVA = {"numero", "por_dia"}
+
+# Nombres de salida (sección "Columnas" de cada readme). Un nombre por dimensión, no por caso.
+NOMBRE_COLUMNA_CATEGORIA = {
+    "delito": "delito",
+    "grupo_de_delitos": "grupo_delito",
+    "dia_semana_y_hora": "hora",
+    "sexo": "sexo",
+    "sexo_y_edad": "grupo_edad",
+    "tipo_de_violencia": "tipo_violencia",
+    "temperancia": "temperancia",
+    "relacion_con_agresor": "relacion_agresor",
+}
+NOMBRE_COLUMNA_PADRE = {"dia_semana_y_hora": "dia_semana", "sexo_y_edad": "sexo"}
+NOMBRE_COLUMNA_VALOR = {
+    "numero": "denuncias",
+    "tasa_100k": "tasa_100k",
+    "por_dia": "denuncias_diarias",
+    "densidad_100km2": "densidad_100km2",
+    "densidad_1000km2": "densidad_1000km2",
+}
+
+
+def renombres_columnas(p) -> dict:
+    """Nombres de salida de categoria, categoria_padre y valor según el desglose y la unidad."""
+    salida = {"valor": NOMBRE_COLUMNA_VALOR[p.ucod]}
+    if p.tema == "12":
+        return {**salida, "categoria_padre": "grupo_delito", "categoria": "delito"}
+    if p.desglose in NOMBRE_COLUMNA_CATEGORIA:
+        salida["categoria"] = NOMBRE_COLUMNA_CATEGORIA[p.desglose]
+    if p.desglose in NOMBRE_COLUMNA_PADRE:
+        salida["categoria_padre"] = NOMBRE_COLUMNA_PADRE[p.desglose]
+    return salida
+
 # Cuadros 13.2.x (denuncias por día): valor = conteo del año / 365 (factor constante; regla 1).
 FACTOR_POR_DIA = 1 / 365
 CORRECCION_UNIDAD = {
@@ -171,6 +206,14 @@ NOTA_INDETERMINADO = (
     "\"Indeterminado\" con `categoria_padre` nulo significa sexo indeterminado sin desglose de edad "
     "(algunos cuadros departamentales no desglosan la edad de ese sexo). Para el total nacional de sexo "
     "indeterminado y edad indeterminada, sume las filas (Indeterminado, Indeterminado) y (nulo, Indeterminado)."
+)
+# Fuente con filas intercambiadas: la tasa de Vida es la de Trata y viceversa (2019–2025).
+NOTA_INTERCAMBIO_VIDA_TRATA = (
+    "En la fuente, las tasas de «Delitos contra la vida» y «Trata de personas, delitos conexos y tráfico de personas» "
+    "están intercambiadas en todos los años (2019–2025): el valor publicado para cada grupo corresponde al otro. "
+    "Las denuncias de `denuncias_por_grupo_de_delitos` coinciden con los conteos de la fuente. Para el total nacional "
+    "de esos dos grupos use `delitos_contra_la_vida/densidad_1000km2_por_departamento` y "
+    "`trata_personas/densidad_1000km2_por_departamento` (fila `departamento = '00'`, por 1.000 km²)."
 )
 # 13.1.3.2: el total no es la suma de categorías porque feminicidio e infanticidio usan otra población.
 NOTA_TASA_VIDA = (
@@ -706,6 +749,8 @@ def meta_paquete(p: Paquete, filas: pd.DataFrame) -> dict:
             "texto": "Las tasas por categoría usan el mismo denominador. El total de la fuente es la suma de las categorías "
                      "del mismo año y no se publica como fila.",
             "aplica_a": {"campo": "categoria", "cuadros": p.cuadros}})
+    if "13.3.1.1" in p.cuadros:
+        observaciones.append({"texto": NOTA_INTERCAMBIO_VIDA_TRATA, "aplica_a": {"campo": "cuadro", "cuadros": ["13.3.1.1"]}})
     if any(c in CORRECCION_UNIDAD for c in p.cuadros):
         observaciones += [{"texto": CORRECCION_UNIDAD[c], "aplica_a": {"campo": "valor", "cuadros": [c]}}
                           for c in p.cuadros if c in CORRECCION_UNIDAD]
@@ -725,6 +770,7 @@ def meta_paquete(p: Paquete, filas: pd.DataFrame) -> dict:
         "frecuencia": "monthly" if p.layout == "mes" else "annual",
         "frecuencia_texto": "Mensual" if p.layout == "mes" else "Anual",
         "cuadros": p.cuadros,
+        "renombres": renombres_columnas(p),
         "columnas": [{"name": c, "description": descripciones[c]} for c in cols],
         "unidad": unidad,
         "apartado_num": sorted({_apartado(c) for c in p.cuadros})[0],
@@ -879,7 +925,7 @@ def construir_temas(escribir: bool = True) -> dict:
     dic = cargar_diccionario()
     cl = Clasificador(filas)
     # Paquete municipal de avasallamientos: fuente de derivación para el apartado 02.
-    cl.frames[AVASALLAMIENTO_MUNICIPIO] = pd.read_parquet(DATOS / AVASALLAMIENTO_MUNICIPIO / "dataset.parquet")
+    cl.frames[AVASALLAMIENTO_MUNICIPIO] = leer_paquete_interno(AVASALLAMIENTO_MUNICIPIO)
     cuadros = filas.drop_duplicates("cuadro").set_index("cuadro")
     por_cuadro = {c: g for c, g in filas.groupby("cuadro")}
     municipal: dict[str, str] = {"11": AVASALLAMIENTO_MUNICIPIO}
@@ -1173,7 +1219,7 @@ def construir_temas(escribir: bool = True) -> dict:
     if escribir:
         for p in cl.paquetes.values():
             meta = meta_paquete(p, filas)
-            escribir_paquete(DATOS / p.ruta, p.df.drop(columns="fila"), meta)
+            escribir_paquete(APARTADOS / p.ruta, p.df.drop(columns="fila"), meta)
     return {"paquetes": cl.paquetes, "registro": cl.registro, "filas": filas}
 
 
@@ -1304,8 +1350,8 @@ def construir_avasallamientos() -> dict:
         "herramienta": HERRAMIENTA,
     }
 
-    escribir_paquete(DATOS / AVASALLAMIENTO_MUNICIPIO, municipal, municipal_meta)
-    escribir_paquete(DATOS / AVASALLAMIENTO_MES, mes, mes_meta)
+    escribir_paquete(APARTADOS / AVASALLAMIENTO_MUNICIPIO, municipal, municipal_meta)
+    escribir_paquete(APARTADOS / AVASALLAMIENTO_MES, mes, mes_meta)
     return {"filas_municipal": len(municipal), "filas_mes": len(mes)}
 
 
@@ -1403,7 +1449,7 @@ def _paquete_pais(m: Medida) -> dict:
             "```"
         ),
     }
-    return escribir_paquete(DATOS / m.tema / m.nombre, df, meta)
+    return escribir_paquete(APARTADOS / m.tema / m.nombre, df, meta)
 
 
 def _paquete_departamento(m: Medida) -> dict:
@@ -1448,7 +1494,7 @@ def _paquete_departamento(m: Medida) -> dict:
             "El valor nacional (`00`) se publica porque no se deriva de los departamentos."
         ),
     }
-    return escribir_paquete(DATOS / m.tema / m.nombre, df, meta)
+    return escribir_paquete(APARTADOS / m.tema / m.nombre, df, meta)
 
 
 ESCRITOR_POR_LLAVE = {"pais": _paquete_pais, "departamento": _paquete_departamento}

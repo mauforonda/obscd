@@ -1,0 +1,117 @@
+{
+  "name": "denuncias_por_grupo_de_delitos",
+  "title": "Número de denuncias de delitos de alta connotación social, por grupo de delitos",
+  "description": "Número de denuncias de delitos de alta connotación social, por grupo de delitos, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "02",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "2.1.1"
+    ],
+    "cuadros_derivados": [
+      "13.2.1.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Incluye hurto, robo, robo agravado y abigeato, además de robo y robo agravado, de vehículos y motocicletas.",
+      "aplica_a": {
+        "campo": "grupo_delito",
+        "valores": [
+          "Delitos contra la propiedad"
+        ],
+        "cuadros": [
+          "2.1.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "2.1.1"
+        ],
+        "cuadros": [
+          "2.1.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "El cuadro 2.1.1 no se deriva de la suma de los temas 03 a 11. 62 de 63 filas son iguales a la suma de `armas_de_fuego/denuncias_por_municipio`, `avasallamientos/denuncias_por_municipio`, `delitos_contra_la_libertad/denuncias_por_municipio`, `delitos_contra_la_libertad_sexual/denuncias_por_municipio`, `delitos_contra_la_propiedad/denuncias_por_departamento`, `delitos_contra_la_vida/denuncias_por_municipio`, `delitos_contra_las_personas/denuncias_por_municipio`, `trata_personas/denuncias_por_municipio`, `violencia_familiar/denuncias_por_municipio`. No coinciden (año, categoría: valor de la fuente frente a suma del detalle): 2025, Delitos contra la libertad sexual: 9.238 frente a 9.174. Por eso se publica el cuadro de la fuente.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "2.1.1"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_grupo_de_delitos",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3971,
+      "hash": "sha256:bca7054e6c549b17e878b8fec0ee8721c28f31ea3998d640ef28dc8be613353b",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "grupo_delito",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "Delito de avasallamiento",
+                "Delitos contra la libertad",
+                "Delitos contra la libertad sexual",
+                "Delitos contra la propiedad",
+                "Delitos contra la vida",
+                "Delitos contra las personas",
+                "Delitos de armas de fuego",
+                "Trata de personas, delitos conexos y tráfico de personas",
+                "Violencia familiar"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

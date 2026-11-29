@@ -8,19 +8,19 @@ Hay 116 paquetes en 13 temas, y 3 tablas de referencia. Cada paquete tiene `read
 
 | Apartado | Tema | Paquetes |
 | --- | --- | ---: |
-| 01 | [Comparativo internacional](comparativo_internacional/index.md) | 5 |
-| 02 | [Delitos de alta connotación social](alta_connotacion_social/index.md) | 9 |
-| 03 | [Violencia familiar](violencia_familiar/index.md) | 14 |
-| 04 | [Delitos contra la vida](delitos_contra_la_vida/index.md) | 18 |
-| 05 | [Delitos contra la libertad sexual](delitos_contra_la_libertad_sexual/index.md) | 12 |
-| 06 | [Trata de personas, delitos conexos y tráfico de personas](trata_personas/index.md) | 10 |
-| 07 | [Delitos contra la libertad](delitos_contra_la_libertad/index.md) | 11 |
-| 08 | [Delitos contra las personas](delitos_contra_las_personas/index.md) | 10 |
-| 09 | [Delitos contra la propiedad](delitos_contra_la_propiedad/index.md) | 13 |
-| 10 | [Delitos de armas de fuego](armas_de_fuego/index.md) | 6 |
-| 11 | [Avasallamientos](avasallamientos/index.md) | 3 |
-| 12 | [Otros delitos del Código Penal y otras leyes](otros_delitos/index.md) | 1 |
-| 13 | [Recursos policiales](recursos_policiales/index.md) | 4 |
+| 01 | [Comparativo internacional](apartados/comparativo_internacional/index.md) | 5 |
+| 02 | [Delitos de alta connotación social](apartados/alta_connotacion_social/index.md) | 9 |
+| 03 | [Violencia familiar](apartados/violencia_familiar/index.md) | 14 |
+| 04 | [Delitos contra la vida](apartados/delitos_contra_la_vida/index.md) | 18 |
+| 05 | [Delitos contra la libertad sexual](apartados/delitos_contra_la_libertad_sexual/index.md) | 12 |
+| 06 | [Trata de personas, delitos conexos y tráfico de personas](apartados/trata_personas/index.md) | 10 |
+| 07 | [Delitos contra la libertad](apartados/delitos_contra_la_libertad/index.md) | 11 |
+| 08 | [Delitos contra las personas](apartados/delitos_contra_las_personas/index.md) | 10 |
+| 09 | [Delitos contra la propiedad](apartados/delitos_contra_la_propiedad/index.md) | 13 |
+| 10 | [Delitos de armas de fuego](apartados/armas_de_fuego/index.md) | 6 |
+| 11 | [Avasallamientos](apartados/avasallamientos/index.md) | 3 |
+| 12 | [Otros delitos del Código Penal y otras leyes](apartados/otros_delitos/index.md) | 1 |
+| 13 | [Recursos policiales](apartados/recursos_policiales/index.md) | 4 |
 
 ## Referencia y conceptos
 

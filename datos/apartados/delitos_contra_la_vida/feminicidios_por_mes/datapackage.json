@@ -1,0 +1,78 @@
+{
+  "name": "feminicidios_por_mes",
+  "title": "Número de denuncias de feminicidio, por mes",
+  "description": "Número de denuncias de feminicidio, por mes, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "04",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "4.3.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "4.3.1.2"
+        ],
+        "cuadros": [
+          "4.3.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "feminicidios_por_mes",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3525,
+      "hash": "sha256:9f2b53df6189bdd931babe19630a5ee3c70b5cfefbba52533dbb27089f105f49",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias de feminicidio",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes del año, de 1 a 12."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias de feminicidio."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

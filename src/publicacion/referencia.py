@@ -27,7 +27,10 @@ import pandas as pd
 
 from publicacion.municipios import DICCIONARIO, RESTO, cargar_diccionario, codigo_capital
 from publicacion.paquetes import (
+    leer_paquete_interno,
     DATOS,
+    dir_paquete,
+    datapackages_publicados,
     DEPARTAMENTOS,
     DEPTO_CODIGO,
     DIM,
@@ -83,7 +86,7 @@ def _clave_cuadro(c: str) -> list[int]:
 def paquetes_publicados() -> dict[str, dict]:
     """datapackage.json de cada paquete de datos (sin los de referencia), por ruta `tema/paquete`."""
     salida = {}
-    for dp in sorted(DATOS.glob("*/*/datapackage.json")):
+    for dp in datapackages_publicados():
         if dp.parent.parent.name == "referencia":
             continue
         salida[f"{dp.parent.parent.name}/{dp.parent.name}"] = json.loads(dp.read_text(encoding="utf-8"))
@@ -91,7 +94,7 @@ def paquetes_publicados() -> dict[str, dict]:
 
 
 def frames_publicados() -> dict[str, pd.DataFrame]:
-    return {r: pd.read_parquet(DATOS / r / "dataset.parquet") for r in paquetes_publicados()}
+    return {r: leer_paquete_interno(r) for r in paquetes_publicados()}
 
 
 # ---------------------------------------------------------------- territorio
@@ -141,7 +144,7 @@ def control_capitales(df: pd.DataFrame) -> None:
     publicados = set()
     for r in paquetes_publicados():
         if r.endswith("_por_capital"):
-            m = pd.read_parquet(DATOS / r / "dataset.parquet").municipio.dropna()
+            m = pd.read_parquet(dir_paquete(r) / "dataset.parquet").municipio.dropna()
             publicados |= set(m)
     assert publicados == CAPITALES | {EL_ALTO}, f"capitales publicadas: {sorted(publicados)}"
     assert df.es_capital.sum() == 9 and df[df.es_capital].departamento.is_unique
@@ -338,8 +341,8 @@ def construir_paquetes() -> dict[str, int]:
             "SELECT DISTINCT departamento, departamento_nombre, departamento_iso\n"
             "FROM 'datos/referencia/territorio/dataset.parquet'\nORDER BY departamento;\n```\n\n"
             "### Nombre y código ISO para un paquete por departamento\n\n```sql\n"
-            "SELECT d.departamento, t.departamento_nombre, t.departamento_iso, d.anio, d.valor\n"
-            "FROM 'datos/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' d\n"
+            "SELECT d.departamento, t.departamento_nombre, t.departamento_iso, d.anio, d.denuncias\n"
+            "FROM 'datos/apartados/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' d\n"
             "JOIN (SELECT DISTINCT departamento, departamento_nombre, departamento_iso\n"
             "      FROM 'datos/referencia/territorio/dataset.parquet') t USING (departamento)\n"
             "ORDER BY d.anio, d.departamento;\n```\n\n"
@@ -365,7 +368,7 @@ def construir_paquetes() -> dict[str, int]:
         "dimensiones": ["unidad", "unidad_fuente"],
         "granularidad": "country",
         "fuentes": [FUENTE_URL],
-        "archivos": [{"path": "datos/*/*/datapackage.json (x-unidad, x-fuente.cuadros)"},
+        "archivos": [{"path": "datos/apartados/*/*/datapackage.json (x-unidad, x-fuente.cuadros)"},
                      _archivo(DIM / "dim_cuadros.parquet"), _archivo(DIM / "dim_unidades.parquet")],
         "llave": ["unidad", "unidad_fuente"],
         "columnas": [
@@ -424,9 +427,9 @@ def construir_paquetes() -> dict[str, int]:
             "SELECT categoria, list(nombre_fuente) AS nombres\nFROM 'datos/referencia/delitos/dataset.parquet'\n"
             "GROUP BY categoria HAVING count(*) > 1 ORDER BY categoria;\n```\n\n"
             "### Unir un paquete por delito con la taxonomía\n\n```sql\n"
-            "SELECT DISTINCT p.categoria, d.delito, d.concepto_uri\n"
-            "FROM 'datos/delitos_contra_la_vida/denuncias_por_delito/dataset.parquet' p\n"
-            "JOIN 'datos/referencia/delitos/dataset.parquet' d USING (categoria)\nORDER BY p.categoria;\n```"
+            "SELECT DISTINCT p.delito, d.delito AS concepto, d.concepto_uri\n"
+            "FROM 'datos/apartados/delitos_contra_la_vida/denuncias_por_delito/dataset.parquet' p\n"
+            "JOIN 'datos/referencia/delitos/dataset.parquet' d ON d.categoria = p.delito\nORDER BY p.delito;\n```"
         ),
         "origen": "Se genera desde `mantenimiento/intermedios/dimensiones/dim_delitos.parquet` y las etiquetas de `mantenimiento/intermedios/obscd_dossier.parquet` "
                   f"(dimensiones Delito, Grupo de delitos y Tipo de violencia). Fuente: OBSCD, E-Dossier. {FUENTE_URL}",

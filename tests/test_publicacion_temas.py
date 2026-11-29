@@ -9,7 +9,8 @@ import duckdb
 import pandas as pd
 import pytest
 
-from publicacion.paquetes import DATOS, PARQUET
+from publicacion.temas import NOMBRE_COLUMNA_CATEGORIA, NOMBRE_COLUMNA_PADRE, NOMBRE_COLUMNA_VALOR
+from publicacion.paquetes import APARTADOS, leer_archivo_interno, DATOS, PARQUET
 from publicacion.temas import DIM_CUADROS, MEDIDAS, NOTA_QUIEBRE_CENSO, TEMAS, es_nota_poblacion
 
 PROHIBIDAS = {"archivo", "hoja", "excel_row", "excel_col", "columna_header"}
@@ -21,7 +22,7 @@ AVASALLAMIENTOS = {"avasallamientos/denuncias_por_municipio", "avasallamientos/d
 def paquetes(temas) -> dict[str, tuple[dict, pd.DataFrame]]:
     salida = {}
     for ruta in temas["paquetes"]:
-        carpeta = DATOS / ruta
+        carpeta = APARTADOS / ruta
         pkg = json.loads((carpeta / "datapackage.json").read_text(encoding="utf-8"))
         salida[ruta] = (pkg, pd.read_parquet(carpeta / "dataset.parquet"))
     return salida
@@ -30,7 +31,7 @@ def paquetes(temas) -> dict[str, tuple[dict, pd.DataFrame]]:
 def test_carpetas_sin_paquetes_sobrantes(temas) -> None:
     esperados = set(temas["paquetes"]) | AVASALLAMIENTOS | {f"{m.tema}/{m.nombre}" for m in MEDIDAS}
     for carpeta in {c for c, _ in TEMAS.values()} | {m.tema for m in MEDIDAS}:
-        for sub in (DATOS / carpeta).iterdir():
+        for sub in (APARTADOS / carpeta).iterdir():
             if sub.is_dir():
                 assert f"{carpeta}/{sub.name}" in esperados, f"paquete sin constructor: {sub}"
 
@@ -47,11 +48,12 @@ def test_tipos_coinciden_con_el_esquema(paquetes) -> None:
 def test_conteos_enteros_y_razones_number(paquetes) -> None:
     for ruta, (pkg, df) in paquetes.items():
         unidad = pkg["resources"][0]["x-unidad"]
-        tipo = {f["name"]: f["type"] for f in pkg["resources"][0]["schema"]["fields"]}["valor"]
+        campos = {f["name"]: f["type"] for f in pkg["resources"][0]["schema"]["fields"]}
+        valor = next(n for n in campos if n in set(NOMBRE_COLUMNA_VALOR.values()))
         if unidad.startswith("Número"):
-            assert tipo == "integer", ruta
+            assert campos[valor] == "integer", ruta
         else:
-            assert tipo == "number", ruta
+            assert campos[valor] == "number", ruta
 
 
 def test_una_unidad_por_paquete(paquetes) -> None:
@@ -74,8 +76,8 @@ def test_sin_nulos_salvo_permitidos(paquetes) -> None:
     for ruta, (_, df) in paquetes.items():
         for c in df.columns:
             nulos = df[c].isna()
-            if c == "categoria_padre":
-                assert not (df[c] == "").any(), f"{ruta}: categoria_padre vacío en vez de nulo"
+            if c in {"dia_semana", "sexo", "grupo_delito"}:
+                assert not (df[c] == "").any(), f"{ruta}: {c} vacío en vez de nulo"
                 continue
             if c in ("municipio", "municipio_nombre") and "es_total" in df:
                 assert (~nulos | df.es_total).all(), f"{ruta}.{c}: nulo fuera de la fila de total"
@@ -121,7 +123,7 @@ def _bloques_sql(texto: str) -> list[str]:
 
 def test_readme_tres_secciones_y_consultas_que_funcionan(paquetes, monkeypatch) -> None:
     for ruta in paquetes:
-        carpeta = DATOS / ruta
+        carpeta = APARTADOS / ruta
         texto = (carpeta / "readme.md").read_text(encoding="utf-8")
         for seccion in ("## Qué es", "## Cómo usar", "## De dónde viene"):
             assert seccion in texto, f"{ruta}: falta {seccion}"
@@ -195,6 +197,9 @@ def test_total_nacional_del_readme_igual_al_de_la_fuente(monkeypatch) -> None:
     assert revisados >= 30, f"solo {revisados} readme con total nacional"
 
 
+CAMPOS_NOTA = {"pais", "cuadro", "delito", "grupo_delito", *NOMBRE_COLUMNA_CATEGORIA.values(), *NOMBRE_COLUMNA_PADRE.values()}
+
+
 def test_forma_de_definiciones_y_fuente() -> None:
     """x-definiciones: aplica_a = {campo: categoria | pais | cuadro, valores, cuadros}. Sin listas vacías en x-fuente."""
     for carpeta in _todos_los_paquetes():
@@ -202,21 +207,21 @@ def test_forma_de_definiciones_y_fuente() -> None:
         for d in pkg["x-definiciones"]:
             a = d["aplica_a"]
             assert set(a) == {"campo", "valores", "cuadros"}, f"{carpeta}: {a}"
-            assert a["campo"] in {"categoria", "pais", "cuadro"} and a["valores"] and a["cuadros"], f"{carpeta}: {a}"
+            assert a["campo"] in CAMPOS_NOTA and a["valores"] and a["cuadros"], f"{carpeta}: {a}"
             assert set(a["cuadros"]) <= set(pkg["x-fuente"]["cuadros"]), carpeta
         if "municipios_por_cuadro" in pkg["x-fuente"]:
             assert pkg["x-fuente"]["municipios_por_cuadro"], f"{carpeta}: municipios_por_cuadro vacío"
 
 
 def test_violencia_sexual_bolivia_con_marca() -> None:
-    pkg = json.loads((DATOS / "comparativo_internacional" / "violencia_sexual_numero" / "datapackage.json").read_text(encoding="utf-8"))
+    pkg = json.loads((APARTADOS / "comparativo_internacional" / "violencia_sexual_numero" / "datapackage.json").read_text(encoding="utf-8"))
     marca = [d["aplica_a"] for d in pkg["x-definiciones"] if d["marca"] == "(*)"]
     assert marca == [{"campo": "pais", "valores": ["BOL"], "cuadros": ["1.1.3"]}]
 
 
 def test_mes_int8_y_total_de_capitales_documentado() -> None:
     for carpeta in _todos_los_paquetes():
-        df = pd.read_parquet(carpeta / "dataset.parquet")
+        df = leer_archivo_interno(carpeta / "dataset.parquet")
         if "mes" in df:
             assert str(df.mes.dtype) == "int8", carpeta
             assert df.mes.between(1, 12).all(), carpeta
@@ -231,7 +236,7 @@ def test_mes_int8_y_total_de_capitales_documentado() -> None:
 def test_paquetes_departamentales_incompletos_documentados() -> None:
     """Un paquete departamental sin algún departamento lo dice y no afirma un total nacional."""
     for carpeta in _todos_los_paquetes():
-        df = pd.read_parquet(carpeta / "dataset.parquet")
+        df = leer_archivo_interno(carpeta / "dataset.parquet")
         pkg = json.loads((carpeta / "datapackage.json").read_text(encoding="utf-8"))
         municipal = "municipios_por_cuadro" in pkg["x-fuente"]
         por_departamento = municipal or ("municipio" not in df and {"categoria", "mes"} & set(df.columns))
@@ -255,7 +260,7 @@ def test_quiebre_en_paquetes_por_habitantes() -> None:
 
 
 def test_quiebre_censo_13_1_4_2() -> None:
-    pkg = json.loads((DATOS / "delitos_contra_la_libertad_sexual" / "tasa_100k_por_delito" / "datapackage.json").read_text(encoding="utf-8"))
+    pkg = json.loads((APARTADOS / "delitos_contra_la_libertad_sexual" / "tasa_100k_por_delito" / "datapackage.json").read_text(encoding="utf-8"))
     obs = [o for o in pkg["x-observaciones"] if o["texto"] == NOTA_QUIEBRE_CENSO]
     assert obs and "13.1.4.2" in obs[0]["aplica_a"]["cuadros"]
 
@@ -266,7 +271,7 @@ def test_consulta_sexo_y_edad_da_la_hoja_nacional(monkeypatch) -> None:
     for carpeta in _todos_los_paquetes():
         texto = (carpeta / "readme.md").read_text(encoding="utf-8")
         m = re.search(r"### [^\n]*por sexo y grupo de edad\n\n[^\n]*\n\n```sql\n(.*?)```", texto, flags=re.S)
-        df = pd.read_parquet(carpeta / "dataset.parquet")
+        df = leer_archivo_interno(carpeta / "dataset.parquet")
         tiene_nulo = "categoria_padre" in df and (df.categoria_padre.isna() & (df.categoria == "Indeterminado")).any()
         assert bool(m) == bool(tiene_nulo and "sexo_y_edad" in carpeta.name), carpeta
         if not m:
@@ -283,7 +288,7 @@ def test_consulta_sexo_y_edad_da_la_hoja_nacional(monkeypatch) -> None:
 def test_capitales_y_discrepancias() -> None:
     for carpeta in _todos_los_paquetes():
         pkg = json.loads((carpeta / "datapackage.json").read_text(encoding="utf-8"))
-        df = pd.read_parquet(carpeta / "dataset.parquet")
+        df = leer_archivo_interno(carpeta / "dataset.parquet")
         campos = {f["name"]: f["description"] for f in pkg["resources"][0]["schema"]["fields"]}
         if "departamento" in campos and "00" not in set(df.departamento):
             assert "00 = nacional" not in campos["departamento"], carpeta

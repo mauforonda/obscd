@@ -1,0 +1,131 @@
+{
+  "name": "denuncias_por_sexo_y_edad_sindicado",
+  "title": "Número de denuncias de delitos contra la libertad sexual, por sexo y grupo de edad del sindicado",
+  "description": "Número de denuncias de delitos contra la libertad sexual, por sexo y grupo de edad del sindicado, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "05",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "5.1.2.5"
+    ],
+    "cuadros_derivados": [
+      "5.1.2.4"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "Nota",
+      "texto": "Nota: No se consideran los casos con sexo indeterminado.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.1.2.5"
+        ],
+        "cuadros": [
+          "5.1.2.5"
+        ]
+      }
+    },
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de abuso sexual, acoso sexual, estupro, violación, violación de infante, niño, niña o adolescente y corrupción de niña, niño o adolescente.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.1.2.5"
+        ],
+        "cuadros": [
+          "5.1.2.5"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.1.2.5"
+        ],
+        "cuadros": [
+          "5.1.2.5"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_sexo_y_edad_sindicado",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4583,
+      "hash": "sha256:c3a8f4da4c7c673652be72dd75ddd4871b5e46f039cb0558605efdf944d854ef",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "sexo",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior.",
+            "constraints": {
+              "enum": [
+                "Hombres",
+                "Indeterminado",
+                "Mujeres"
+              ]
+            }
+          },
+          {
+            "name": "grupo_edad",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "0 - 17",
+                "18 - 29",
+                "30 - 39",
+                "40 - 49",
+                "50 - 59",
+                "60 - 69",
+                "70 o más",
+                "Indeterminado"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "name": "tasa_100k_por_delito",
+  "title": "Denuncias por 100 mil habitantes de trata de personas, delitos conexos y tráfico de personas, por tipo de delito",
+  "description": "Denuncias por 100 mil habitantes de trata de personas, delitos conexos y tráfico de personas, por tipo de delito, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.1.5.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "Nota",
+      "texto": "Nota: A partir de la gestión 2024 el cálculo de la tasa se realizó de acuerdo a la población proyectada del INE, REV 2025.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.5.2"
+        ],
+        "cuadros": [
+          "13.1.5.2"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.5.2"
+        ],
+        "cuadros": [
+          "13.1.5.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "Las tasas por categoría usan el mismo denominador. El total de la fuente es la suma de las categorías del mismo año y no se publica como fila.",
+      "aplica_a": {
+        "campo": "delito",
+        "cuadros": [
+          "13.1.5.2"
+        ]
+      }
+    },
+    {
+      "texto": "A partir de la gestión 2024 la tasa usa la población proyectada del INE, REV 2025. Hay quiebre de serie respecto de años anteriores.",
+      "aplica_a": {
+        "campo": "tasa_100k",
+        "cuadros": [
+          "13.1.5.2"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "tasa_100k_por_delito",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3796,
+      "hash": "sha256:dd8df829a3355c8aef7b9373a5314881fd5dbd1b79c2740d97c444a6d623feb0",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 mil habitantes",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "delito",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "Pornografía",
+                "Proxenetismo",
+                "Trata de personas",
+                "Tráfico de personas",
+                "Violencia sexual comercial"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "tasa_100k",
+            "type": "number",
+            "description": "Denuncias por 100 mil habitantes."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

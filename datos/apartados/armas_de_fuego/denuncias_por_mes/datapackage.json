@@ -1,0 +1,91 @@
+{
+  "name": "denuncias_por_mes",
+  "title": "Número de denuncias de delitos de armas de fuego, por mes",
+  "description": "Número de denuncias de delitos de armas de fuego, por mes, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "10",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "10.1.1.4"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de tenencia y porte o portación Ilícita; tráfico ilícito de armas, tenencia, porte o portación y uso de armas no convencionales.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "10.1.1.4"
+        ],
+        "cuadros": [
+          "10.1.1.4"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "10.1.1.4"
+        ],
+        "cuadros": [
+          "10.1.1.4"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_mes",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3603,
+      "hash": "sha256:14a381a8f34846d836a128954168442fa068871a14bc2bd15f9e8fa4df67ba17",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes del año, de 1 a 12."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

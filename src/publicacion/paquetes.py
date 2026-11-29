@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PARQUET = ROOT / "mantenimiento" / "intermedios" / "obscd_dossier.parquet"
 DIM = ROOT / "mantenimiento" / "intermedios" / "dimensiones"
 DATOS = ROOT / "datos"
+APARTADOS = DATOS / "apartados"
 LOG = DATOS / "log.md"
 
 MESES = {
@@ -30,10 +31,10 @@ FUENTE_URL = "https://obscd.mingobierno.gob.bo/node/350"
 POLITICA = "allow_all"
 # Enlaces desde cada readme.md de datos/<tema>/<paquete>/ a la documentación.
 ENLACES_REFERENCIAS = (
-    "Documentación: [conceptos](../../conceptos/index.md), "
-    "[metodología](../../../docs/metodologia.md), "
-    "[trazabilidad](../../../mantenimiento/trazabilidad.md) y "
-    "[cruces entre paquetes](../../../docs/cruces/index.md)."
+    "Documentación: [conceptos](../../../conceptos/index.md), "
+    "[metodología](../../../../docs/metodologia.md), "
+    "[trazabilidad](../../../../mantenimiento/trazabilidad.md) y "
+    "[cruces entre paquetes](../../../../docs/cruces/index.md)."
 )
 DEPARTAMENTOS = {
     "01": "Chuquisaca", "02": "La Paz", "03": "Cochabamba", "04": "Oruro", "05": "Potosí",
@@ -84,23 +85,130 @@ def tipo_frictionless(tipo_pandas: str) -> str:
     return "string"
 
 
+MAX_VALORES_ENUM = 300
+# Los códigos de territorio no se listan en el readme; el datapackage sí los declara.
+COLUMNAS_SIN_LISTA_EN_README = {"departamento", "municipio", "municipio_nombre"}
+
+
+def campo_esquema(df: pd.DataFrame, columna: dict) -> dict:
+    """Campo Frictionless. Las columnas de texto con pocos valores listan sus valores en `constraints.enum`."""
+    campo = {
+        "name": columna["name"],
+        "type": tipo_frictionless(str(df[columna["name"]].dtype)),
+        "description": columna["description"],
+    }
+    if campo["type"] == "string" and columna["name"] != "cuadro":
+        valores = sorted(v for v in df[columna["name"]].dropna().unique())
+        if 1 <= len(valores) <= MAX_VALORES_ENUM:
+            campo["constraints"] = {"enum": valores}
+    return campo
+
+
+# Registro en proceso: nombres de salida -> internos, y años preliminares, por paquete.
+REGISTRO_RENOMBRES: dict[str, dict] = {}
+REGISTRO_PRELIMINAR: dict[str, list | None] = {}
+
+
+def dir_paquete(clave: str) -> Path:
+    """Carpeta de un paquete: los de referencia van en datos/referencia/, los de tema en datos/apartados/."""
+    return DATOS / clave if clave.startswith("referencia/") else APARTADOS / clave
+
+
+def datapackages_publicados() -> list[Path]:
+    """Todos los datapackage.json publicados: apartados (dos niveles) y referencia."""
+    return sorted([*APARTADOS.glob("*/*/datapackage.json"), *(DATOS / "referencia").glob("*/datapackage.json")])
+
+
+def clave_paquete(carpeta: Path) -> str:
+    return f"{carpeta.parent.name}/{carpeta.name}"
+
+
+REGISTRO_ARCHIVO = ROOT / "mantenimiento" / "intermedios" / "registro_publicacion.json"
+
+
+def _cargar_registro() -> None:
+    if REGISTRO_ARCHIVO.exists():
+        datos = json.loads(REGISTRO_ARCHIVO.read_text(encoding="utf-8"))
+        REGISTRO_RENOMBRES.update(datos["renombres"])
+        REGISTRO_PRELIMINAR.update(datos["preliminar"])
+
+
+def _guardar_registro() -> None:
+    REGISTRO_ARCHIVO.parent.mkdir(parents=True, exist_ok=True)
+    datos = {"renombres": REGISTRO_RENOMBRES, "preliminar": REGISTRO_PRELIMINAR}
+    REGISTRO_ARCHIVO.write_text(json.dumps(datos, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def leer_paquete_interno(clave: str) -> pd.DataFrame:
+    """Lee un paquete publicado con los nombres internos (categoria, valor, preliminar) para verificar."""
+    return leer_archivo_interno(dir_paquete(clave) / "dataset.parquet")
+
+
+def leer_archivo_interno(archivo: Path) -> pd.DataFrame:
+    """Como leer_paquete_interno, pero desde la ruta del dataset.parquet."""
+    if not REGISTRO_RENOMBRES and not REGISTRO_PRELIMINAR:
+        _cargar_registro()
+    clave = clave_paquete(archivo.parent)
+    df = pd.read_parquet(archivo).rename(columns=REGISTRO_RENOMBRES.get(clave, {}))
+    anios = REGISTRO_PRELIMINAR.get(clave)
+    if anios is not None and "preliminar" not in df.columns:
+        df["preliminar"] = df["anio"].isin(anios)
+    return df
+
+
+def _traducir_sql(texto: str, renombres: dict) -> str:
+    """Cambia los nombres internos por los de salida dentro de los bloques ```sql."""
+    def bloque(m: re.Match) -> str:
+        cuerpo = m.group(1)
+        for interno, salida in sorted(renombres.items(), key=lambda kv: -len(kv[0])):
+            cuerpo = re.sub(rf"\b{re.escape(interno)}\b", salida, cuerpo)
+        return "```sql" + cuerpo + "```"
+    return re.sub(r"```sql(.*?)```", bloque, texto, flags=re.S)
+
+
+def _renombrar_meta(meta: dict, renombres: dict, anios_prel: list | None) -> dict:
+    def nota(n: dict) -> dict:
+        n = dict(n)
+        aplica = n.get("aplica_a", {})
+        if aplica.get("campo") == "preliminar" and anios_prel is not None:
+            n["aplica_a"] = {"campo": "anio", "valores": anios_prel}
+        elif aplica.get("campo") in renombres:
+            n["aplica_a"] = {**aplica, "campo": renombres[aplica["campo"]]}
+        return n
+    nuevo = dict(meta)
+    nuevo["columnas"] = [{**c, "name": renombres.get(c["name"], c["name"])} for c in meta["columnas"]]
+    nuevo["dimensiones"] = [renombres.get(d, d) for d in meta.get("dimensiones", [])]
+    nuevo["definiciones"] = [nota(n) for n in meta.get("definiciones", [])]
+    nuevo["observaciones"] = [nota(n) for n in meta.get("observaciones", [])]
+    nuevo["como_usar"] = _traducir_sql(meta.get("como_usar", ""), renombres)
+    return nuevo
+
+
 def escribir_paquete(carpeta: Path, df: pd.DataFrame, meta: dict) -> dict:
     """Escribe dataset.parquet, datapackage.json y readme.md en una carpeta de paquete.
 
     `meta["herramienta"]` es la ruta del módulo que construye el paquete (lineage del readme.md).
     """
     carpeta.mkdir(parents=True, exist_ok=True)
+    clave = clave_paquete(carpeta)
+    anios_prel = None
+    if "preliminar" in df.columns:
+        anios_prel = sorted(int(a) for a in df.loc[df.preliminar.astype(bool), "anio"].unique())
+        df = df.drop(columns="preliminar")
+        meta = {**meta, "columnas": [c for c in meta["columnas"] if c["name"] != "preliminar"]}
+    renombres = dict(meta.get("renombres", {}))
+    REGISTRO_PRELIMINAR[clave] = anios_prel
+    REGISTRO_RENOMBRES[clave] = {salida: interno for interno, salida in renombres.items()}
+    _guardar_registro()
+    if renombres:
+        df = df.rename(columns=renombres)
+    meta = _renombrar_meta(meta, renombres, anios_prel)
+    if anios_prel:
+        meta["preliminar_anios"] = anios_prel
     parquet = carpeta / "dataset.parquet"
     df.to_parquet(parquet, index=False)
 
-    esquema = [
-        {
-            "name": c["name"],
-            "type": tipo_frictionless(str(df[c["name"]].dtype)),
-            "description": c["description"],
-        }
-        for c in meta["columnas"]
-    ]
+    esquema = [campo_esquema(df, c) for c in meta["columnas"]]
     paquete = {
         "name": meta["nombre"],
         "title": meta["titulo"],
@@ -115,6 +223,7 @@ def escribir_paquete(carpeta: Path, df: pd.DataFrame, meta: dict) -> dict:
         },
         "x-definiciones": meta.get("definiciones", []),
         "x-observaciones": meta.get("observaciones", []),
+        **({"x-preliminar": meta["preliminar_anios"]} if meta.get("preliminar_anios") else {}),
         "resources": [
             {
                 "name": meta["nombre"],
@@ -198,6 +307,11 @@ def generar_readme(meta: dict, df: pd.DataFrame, paquete: dict, actualizado: str
     observaciones = "\n".join(f"- {n['texto']}" for n in meta.get("observaciones", []))
     cobertura = f"\n\n{_cobertura_resto(df)}" if meta.get("cobertura") else ""
     filas = "\n".join(f"| `{f['name']}` | {f['type']} | {f['description']} |" for f in fields)
+    secciones_valores = "".join(
+        f"### Valores de `{f['name']}`\n\n" + "\n".join(f"- {v}" for v in f["constraints"]["enum"]) + "\n\n"
+        for f in fields
+        if f.get("constraints", {}).get("enum") and f["name"] not in COLUMNAS_SIN_LISTA_EN_README
+    )
     cuadros = ", ".join(f"`{c}`" for c in meta["cuadros"])
     return (
         cabecera
@@ -209,6 +323,7 @@ def generar_readme(meta: dict, df: pd.DataFrame, paquete: dict, actualizado: str
         + f"| Filas | {len(df):,} |\n"
         + f"| Frecuencia | {meta['frecuencia_texto']} |\n"
         + (f"| Unidad | {meta['unidad']} |\n" if meta.get("unidad") else "")
+        + (f"| Años preliminares | {', '.join(str(a) for a in meta['preliminar_anios'])} |\n" if meta.get("preliminar_anios") else "")
         + f"| Cuadros de origen | {cuadros} |\n\n"
         + ("Definiciones de la fuente:\n\n" + definiciones + "\n\n" if definiciones else "")
         + ("Observaciones:\n\n" + observaciones + "\n\n" if observaciones else "")
@@ -217,6 +332,7 @@ def generar_readme(meta: dict, df: pd.DataFrame, paquete: dict, actualizado: str
         + "| Columna | Tipo | Descripción |\n| --- | --- | --- |\n"
         + filas
         + "\n\n"
+        + (("## Valores de las columnas\n\n" + secciones_valores) if secciones_valores else "")
         + meta["como_usar"]
         + "\n\n## De dónde viene\n\n"
         + f"Fuente: Observatorio Boliviano de Seguridad Ciudadana (OBSCD), E-Dossier. {FUENTE_URL}\n\n"

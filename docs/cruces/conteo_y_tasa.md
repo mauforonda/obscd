@@ -5,10 +5,10 @@ Un paquete de conteo (`denuncias_por_*`) y un paquete de tasa (`tasa_100k_por_*`
 ## Población implícita por departamento (delitos de alta connotación social)
 
 ```sql
-SELECT c.departamento, c.anio, c.valor AS denuncias, t.valor AS tasa_100k,
-       round(c.valor / t.valor * 100000) AS poblacion_implicita
-FROM 'datos/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' c
-JOIN 'datos/alta_connotacion_social/tasa_100k_por_departamento/dataset.parquet' t
+SELECT c.departamento, c.anio, c.denuncias, t.tasa_100k,
+       round(c.denuncias / t.tasa_100k * 100000) AS poblacion_implicita
+FROM 'datos/apartados/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' c
+JOIN 'datos/apartados/alta_connotacion_social/tasa_100k_por_departamento/dataset.parquet' t
   USING (departamento, anio)
 ORDER BY c.departamento, c.anio;
 ```

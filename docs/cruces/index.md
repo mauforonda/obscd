@@ -1,6 +1,6 @@
 # Cruces entre paquetes
 
-Consultas DuckDB que unen paquetes de `datos/` por sus llaves (`departamento`, `municipio`, `pais`, `anio`, `categoria`). Ejecútelas desde la raíz del repositorio. Las pruebas (`tests/test_referencia.py`) ejecutan cada consulta.
+Consultas DuckDB que unen paquetes de `datos/` por sus llaves (`departamento`, `municipio`, `pais`, `anio`). Ejecútelas desde la raíz del repositorio. Las pruebas (`tests/test_referencia.py`) ejecutan cada consulta.
 
 Reglas comunes:
 

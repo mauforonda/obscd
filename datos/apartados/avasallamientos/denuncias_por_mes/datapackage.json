@@ -1,0 +1,78 @@
+{
+  "name": "denuncias_por_mes",
+  "title": "Denuncias de avasallamiento por mes",
+  "description": "Denuncias de avasallamiento por mes y año, a nivel nacional (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "11",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "11.1.1.3"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "Preliminar: el último año (2025) es preliminar. La columna preliminar lo indica por fila.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "11.1.1.3"
+        ],
+        "cuadros": [
+          "11.1.1.3"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_mes",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3576,
+      "hash": "sha256:2acf80d699ae7ab5fcfbb2ace72cd6c36b750fa8f5c635e1b829b0c5bf8cf9f9",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes del año, de 1 a 12."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

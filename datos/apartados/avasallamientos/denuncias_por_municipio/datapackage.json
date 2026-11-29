@@ -1,0 +1,253 @@
+{
+  "name": "denuncias_por_municipio",
+  "title": "Denuncias de avasallamiento por municipio",
+  "description": "Denuncias de avasallamiento por municipio y año, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "11",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "11.2.1.1.1",
+      "11.2.2.1.1",
+      "11.2.3.1.1",
+      "11.2.4.1.1",
+      "11.2.5.1.1",
+      "11.2.6.1.1",
+      "11.2.7.1.1",
+      "11.2.8.1.1",
+      "11.2.9.1.1"
+    ],
+    "municipios_por_cuadro": {
+      "11.2.1.1.1": [
+        "Camargo (010701)",
+        "Sucre (010101)"
+      ],
+      "11.2.2.1.1": [
+        "Copacabana (021701)",
+        "El Alto (020105)",
+        "Nuestra Señora De La Paz (020101)",
+        "Patacamaya (021305)",
+        "Viacha (020801)"
+      ],
+      "11.2.3.1.1": [
+        "Arbieto (030403)",
+        "Cochabamba (030101)",
+        "Quillacollo (030901)",
+        "Sipesipe (030902)",
+        "Tarata (030401)"
+      ],
+      "11.2.4.1.1": [
+        "Caracollo (040102)",
+        "Oruro (040101)",
+        "Salinas De Garci Mendoza (Autonomía Indígena Originario Campesina De Salinas) (040801)"
+      ],
+      "11.2.5.1.1": [
+        "Potosí (050101)",
+        "Tupiza (050801)",
+        "Uncía (050201)"
+      ],
+      "11.2.6.1.1": [
+        "Bermejo (060202)",
+        "Tarija (060101)",
+        "Yacuiba (060301)"
+      ],
+      "11.2.7.1.1": [
+        "Ascención De Guarayos (071501)",
+        "Camiri (070706)",
+        "La Guardia (070104)",
+        "San Ignacio (070301)",
+        "San José (070501)",
+        "Santa Cruz De La Sierra (070101)",
+        "Warnes (070201)"
+      ],
+      "11.2.8.1.1": [
+        "Riberalta (080201)",
+        "Trinidad (080101)"
+      ],
+      "11.2.9.1.1": [
+        "Cobija (090101)",
+        "Nueva Esperanza (090501)"
+      ]
+    }
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "Preliminar: el último año (2025) es preliminar. La columna preliminar lo indica por fila.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "11.2.1.1.1",
+          "11.2.2.1.1",
+          "11.2.3.1.1",
+          "11.2.4.1.1",
+          "11.2.5.1.1",
+          "11.2.6.1.1",
+          "11.2.7.1.1",
+          "11.2.8.1.1",
+          "11.2.9.1.1"
+        ],
+        "cuadros": [
+          "11.2.1.1.1",
+          "11.2.2.1.1",
+          "11.2.3.1.1",
+          "11.2.4.1.1",
+          "11.2.5.1.1",
+          "11.2.6.1.1",
+          "11.2.7.1.1",
+          "11.2.8.1.1",
+          "11.2.9.1.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "El código dd9999 no es un código INE. Significa \"Resto de municipios\" del departamento dd.",
+      "aplica_a": {
+        "campo": "municipio"
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_municipio",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 5442,
+      "hash": "sha256:7314d8cae00a2e77af90195bf576390284f2995f66c154c35cb5f906272d2b68",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos.",
+            "constraints": {
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09"
+              ]
+            }
+          },
+          {
+            "name": "municipio",
+            "type": "string",
+            "description": "Código de municipio, 6 dígitos. Los que terminan en 9999 son \"Resto de municipios\" del departamento (código no estándar).",
+            "constraints": {
+              "enum": [
+                "010101",
+                "010701",
+                "020101",
+                "020105",
+                "020801",
+                "021305",
+                "021701",
+                "029999",
+                "030101",
+                "030401",
+                "030403",
+                "030901",
+                "030902",
+                "039999",
+                "040101",
+                "040102",
+                "040801",
+                "050101",
+                "050201",
+                "050801",
+                "059999",
+                "060101",
+                "060202",
+                "060301",
+                "069999",
+                "070101",
+                "070104",
+                "070201",
+                "070301",
+                "070501",
+                "070706",
+                "071501",
+                "079999",
+                "080101",
+                "080201",
+                "089999",
+                "090101",
+                "090501"
+              ]
+            }
+          },
+          {
+            "name": "municipio_nombre",
+            "type": "string",
+            "description": "Nombre del municipio según el catálogo INE.",
+            "constraints": {
+              "enum": [
+                "Arbieto",
+                "Ascención De Guarayos",
+                "Bermejo",
+                "Camargo",
+                "Camiri",
+                "Caracollo",
+                "Cobija",
+                "Cochabamba",
+                "Copacabana",
+                "El Alto",
+                "La Guardia",
+                "Nuestra Señora De La Paz",
+                "Nueva Esperanza",
+                "Oruro",
+                "Patacamaya",
+                "Potosí",
+                "Quillacollo",
+                "Resto de municipios",
+                "Riberalta",
+                "Salinas De Garci Mendoza (Autonomía Indígena Originario Campesina De Salinas)",
+                "San Ignacio",
+                "San José",
+                "Santa Cruz De La Sierra",
+                "Sipesipe",
+                "Sucre",
+                "Tarata",
+                "Tarija",
+                "Trinidad",
+                "Tupiza",
+                "Uncía",
+                "Viacha",
+                "Warnes",
+                "Yacuiba"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

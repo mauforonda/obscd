@@ -1,0 +1,168 @@
+{
+  "name": "denuncias_por_dia_semana_y_hora",
+  "title": "Número de denuncias de delitos contra la libertad sexual, por día de la semana y hora del hecho",
+  "description": "Número de denuncias de delitos contra la libertad sexual, por día de la semana y hora del hecho, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "05",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "5.2.1.1.4",
+      "5.2.2.1.4",
+      "5.2.3.1.4",
+      "5.2.4.1.4",
+      "5.2.5.1.4",
+      "5.2.6.1.4",
+      "5.2.7.1.4",
+      "5.2.8.1.4",
+      "5.2.9.1.4"
+    ],
+    "cuadros_derivados": [
+      "5.1.1.5"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de abuso sexual, acoso sexual, estupro, violación, violación de infante, niño, niña o adolescente y corrupción de niña, niño o adolescente.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.2.1.1.4",
+          "5.2.2.1.4",
+          "5.2.3.1.4",
+          "5.2.4.1.4",
+          "5.2.5.1.4",
+          "5.2.6.1.4",
+          "5.2.7.1.4",
+          "5.2.8.1.4",
+          "5.2.9.1.4"
+        ],
+        "cuadros": [
+          "5.2.1.1.4",
+          "5.2.2.1.4",
+          "5.2.3.1.4",
+          "5.2.4.1.4",
+          "5.2.5.1.4",
+          "5.2.6.1.4",
+          "5.2.7.1.4",
+          "5.2.8.1.4",
+          "5.2.9.1.4"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.2.1.1.4",
+          "5.2.2.1.4",
+          "5.2.3.1.4",
+          "5.2.4.1.4",
+          "5.2.5.1.4",
+          "5.2.6.1.4",
+          "5.2.7.1.4",
+          "5.2.8.1.4",
+          "5.2.9.1.4"
+        ],
+        "cuadros": [
+          "5.2.1.1.4",
+          "5.2.2.1.4",
+          "5.2.3.1.4",
+          "5.2.4.1.4",
+          "5.2.5.1.4",
+          "5.2.6.1.4",
+          "5.2.7.1.4",
+          "5.2.8.1.4",
+          "5.2.9.1.4"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_dia_semana_y_hora",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 7556,
+      "hash": "sha256:531fd6da964e2fd4a23d450cda543d570ffeabc1d1a2cf5b7216fca0cefb34a7",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos.",
+            "constraints": {
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09"
+              ]
+            }
+          },
+          {
+            "name": "dia_semana",
+            "type": "string",
+            "description": "Categoría de primer nivel (por ejemplo, sexo o día). Nulo si la categoría no tiene nivel superior.",
+            "constraints": {
+              "enum": [
+                "Domingo",
+                "Indeterminado",
+                "Jueves",
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Sábado",
+                "Viernes"
+              ]
+            }
+          },
+          {
+            "name": "hora",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "00:00 - 05:59",
+                "06:00 - 11:59",
+                "12:00 - 17:59",
+                "18:00 - 23:59",
+                "Indeterminado"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

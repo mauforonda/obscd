@@ -1,0 +1,123 @@
+{
+  "name": "tasa_100k_por_departamento",
+  "title": "Denuncias por 100 mil habitantes de delitos contra la libertad, por departamento",
+  "description": "Denuncias por 100 mil habitantes de delitos contra la libertad, por departamento, con el valor nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.1.6.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de substracción de un menor o incapaz, rapto, secuestro y privación de libertad.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.6.1"
+        ],
+        "cuadros": [
+          "13.1.6.1"
+        ]
+      }
+    },
+    {
+      "marca": "Nota",
+      "texto": "Nota: A partir de la gestión 2024 el cálculo de la tasa se realizó de acuerdo a la población proyectada del INE, REV 2025.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.6.1"
+        ],
+        "cuadros": [
+          "13.1.6.1"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.1.6.1"
+        ],
+        "cuadros": [
+          "13.1.6.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "A partir de la gestión 2024 la tasa usa la población proyectada del INE, REV 2025. Hay quiebre de serie respecto de años anteriores.",
+      "aplica_a": {
+        "campo": "tasa_100k",
+        "cuadros": [
+          "13.1.6.1"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "tasa_100k_por_departamento",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4026,
+      "hash": "sha256:7d27312250e9ef9428e42e45eec07175a49a00c19ea205d9b2ce8aa95396f105",
+      "x-policy": "allow_all",
+      "x-unidad": "Denuncias por 100 mil habitantes",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00",
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "tasa_100k",
+            "type": "number",
+            "description": "Denuncias por 100 mil habitantes."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila de total de la fuente. No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

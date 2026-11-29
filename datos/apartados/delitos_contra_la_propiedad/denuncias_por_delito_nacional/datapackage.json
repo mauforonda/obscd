@@ -1,0 +1,96 @@
+{
+  "name": "denuncias_por_delito_nacional",
+  "title": "Número de denuncias de delitos contra la propiedad, por tipo de delito (total nacional)",
+  "description": "Número de denuncias de delitos contra la propiedad, por tipo de delito, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "09",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "9.1.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "9.1.1.2"
+        ],
+        "cuadros": [
+          "9.1.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "La fuente no publica cuadros departamentales de Chuquisaca en el apartado 09. Por eso el cuadro nacional 9.1.1.2 no es la suma de `denuncias_por_delito` y se publica aparte. No lo sume con el paquete departamental.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "9.1.1.2"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_delito_nacional",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3521,
+      "hash": "sha256:ac1141c29248b3a1da31e4efc4def7581107b898b7723ff63629743ca67b3fa3",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "delito",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "Abigeato",
+                "Hurto",
+                "Robo",
+                "Robo agravado"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

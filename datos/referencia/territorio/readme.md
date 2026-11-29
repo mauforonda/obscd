@@ -27,7 +27,7 @@ lineage:
   transformations:
   - tool: src/publicacion/referencia.py
     type: python_script
-    hash: sha256:ba14642dbad9e9f2745423e53041116cad0f1b1ad28bb782750a46ce39999cd6
+    hash: sha256:74c9f76dcee5cf26c334c027d16c1ea988fedd974d79bf888a23b5aaf7b0c1b2
   version: 1.0.0
   updated_at: '2026-11-28T00:00:00Z'
 ---
@@ -77,8 +77,8 @@ ORDER BY departamento;
 ### Nombre y código ISO para un paquete por departamento
 
 ```sql
-SELECT d.departamento, t.departamento_nombre, t.departamento_iso, d.anio, d.valor
-FROM 'datos/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' d
+SELECT d.departamento, t.departamento_nombre, t.departamento_iso, d.anio, d.denuncias
+FROM 'datos/apartados/alta_connotacion_social/denuncias_por_departamento/dataset.parquet' d
 JOIN (SELECT DISTINCT departamento, departamento_nombre, departamento_iso
       FROM 'datos/referencia/territorio/dataset.parquet') t USING (departamento)
 ORDER BY d.anio, d.departamento;

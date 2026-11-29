@@ -6,12 +6,12 @@ Los paquetes `*/denuncias_por_capital` tienen las 9 capitales de departamento y 
 
 ```sql
 WITH alta AS (
-  SELECT municipio, municipio_nombre, anio, valor AS alta_connotacion
-  FROM 'datos/alta_connotacion_social/denuncias_por_capital/dataset.parquet'
+  SELECT municipio, municipio_nombre, anio, denuncias AS alta_connotacion
+  FROM 'datos/apartados/alta_connotacion_social/denuncias_por_capital/dataset.parquet'
 ),
 propiedad AS (
-  SELECT municipio, anio, valor AS propiedad
-  FROM 'datos/delitos_contra_la_propiedad/denuncias_por_municipio/dataset.parquet'
+  SELECT municipio, anio, denuncias AS propiedad
+  FROM 'datos/apartados/delitos_contra_la_propiedad/denuncias_por_municipio/dataset.parquet'
 )
 SELECT alta.municipio_nombre, alta.anio, alta.alta_connotacion, propiedad.propiedad,
        round(100.0 * propiedad.propiedad / nullif(alta.alta_connotacion, 0), 1) AS pct_propiedad

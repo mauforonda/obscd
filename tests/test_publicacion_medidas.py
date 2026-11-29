@@ -5,7 +5,7 @@ from __future__ import annotations
 import duckdb
 import pandas as pd
 
-from publicacion.paquetes import DATOS, DEPTO_CODIGO, PARQUET
+from publicacion.paquetes import APARTADOS, DATOS, DEPTO_CODIGO, PARQUET
 from publicacion.temas import ISO3, MEDIDAS
 
 PAQUETES_01 = {
@@ -43,7 +43,7 @@ def _origen(cuadro: str) -> pd.DataFrame:
 def test_comparativo_filas_coinciden_con_origen() -> None:
     for nombre, cuadro in PAQUETES_01.items():
         origen = _origen(cuadro)
-        pub = pd.read_parquet(DATOS / "comparativo_internacional" / nombre / "dataset.parquet")
+        pub = pd.read_parquet(APARTADOS / "comparativo_internacional" / nombre / "dataset.parquet")
         assert len(pub) == len(origen) == len(origen[~origen.es_total]), nombre
         origen = origen.assign(pais=origen.nombre.map(ISO3))
         cruce = pub.merge(origen, on=["pais", "anio"], suffixes=("_pub", "_src"), validate="1:1")
@@ -57,7 +57,7 @@ def test_comparativo_filas_coinciden_con_origen() -> None:
 def test_comparativo_codigos_iso_validos() -> None:
     codigos = set(ISO3.values())
     for nombre in PAQUETES_01:
-        pub = pd.read_parquet(DATOS / "comparativo_internacional" / nombre / "dataset.parquet")
+        pub = pd.read_parquet(APARTADOS / "comparativo_internacional" / nombre / "dataset.parquet")
         assert set(pub.pais) <= codigos, nombre
         assert pub.pais.is_unique, nombre
 
@@ -65,7 +65,7 @@ def test_comparativo_codigos_iso_validos() -> None:
 def test_recursos_incluyen_nacional_y_departamentos() -> None:
     for nombre, cuadro in PAQUETES_13.items():
         origen = _origen(cuadro)
-        pub = pd.read_parquet(DATOS / "recursos_policiales" / nombre / "dataset.parquet")
+        pub = pd.read_parquet(APARTADOS / "recursos_policiales" / nombre / "dataset.parquet")
         assert len(pub) == len(origen) == 10, nombre
         assert set(pub.departamento) == set(DEPTO_CODIGO.values()), nombre
         nacional = pub[pub.departamento == "00"].valor.iloc[0]
@@ -75,7 +75,7 @@ def test_recursos_incluyen_nacional_y_departamentos() -> None:
 def test_recursos_valores_coinciden_con_origen() -> None:
     for nombre, cuadro in PAQUETES_13.items():
         origen = _origen(cuadro).assign(dep=lambda t: t.nombre.map(DEPTO_CODIGO))
-        pub = pd.read_parquet(DATOS / "recursos_policiales" / nombre / "dataset.parquet")
+        pub = pd.read_parquet(APARTADOS / "recursos_policiales" / nombre / "dataset.parquet")
         cruce = pub.merge(origen, left_on="departamento", right_on="dep", validate="1:1")
         assert len(cruce) == 10, nombre
         assert ((cruce.valor_x - cruce.valor_y).abs() < 1e-9).all(), nombre
@@ -83,8 +83,8 @@ def test_recursos_valores_coinciden_con_origen() -> None:
 
 def test_sin_trazabilidad_ni_nulos() -> None:
     prohibidas = {"archivo", "hoja", "excel_row", "excel_col", "columna_header"}
-    for carpeta in [DATOS / "comparativo_internacional" / n for n in PAQUETES_01] + [
-        DATOS / "recursos_policiales" / n for n in PAQUETES_13
+    for carpeta in [APARTADOS / "comparativo_internacional" / n for n in PAQUETES_01] + [
+        APARTADOS / "recursos_policiales" / n for n in PAQUETES_13
     ]:
         pub = pd.read_parquet(carpeta / "dataset.parquet")
         assert not (set(pub.columns) & prohibidas), carpeta

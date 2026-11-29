@@ -11,15 +11,14 @@ import pytest
 
 from extraccion import cli
 from publicacion import catalogo
-from publicacion.paquetes import DATOS, ROOT
+from publicacion.paquetes import APARTADOS, DATOS, ROOT
 
 ENLACE = re.compile(r"\]\(([^)#]+)\)")
 
 
 def _paquetes() -> list[str]:
-    return sorted(
-        p.parent.relative_to(DATOS).as_posix() for p in DATOS.glob("*/*/datapackage.json")
-    )
+    paquetes = [*APARTADOS.glob("*/*/datapackage.json"), *DATOS.glob("referencia/*/datapackage.json")]
+    return sorted(p.parent.relative_to(DATOS).as_posix() for p in paquetes)
 
 
 def _generados() -> dict[str, bytes]:
@@ -34,10 +33,11 @@ def _generados() -> dict[str, bytes]:
 
 def test_catalogo_lista_cada_paquete_una_vez() -> None:
     enlaces = []
-    for idx in [DATOS / "index.md", *DATOS.glob("*/index.md")]:
+    raiz = {DATOS.resolve(), APARTADOS.resolve()}
+    for idx in [DATOS / "index.md", *DATOS.glob("*/index.md"), *APARTADOS.glob("*/index.md")]:
         for destino in ENLACE.findall(idx.read_text(encoding="utf-8")):
             ruta = (idx.parent / destino).resolve()
-            if ruta.name == "readme.md" and ruta.parent.parent.parent == DATOS.resolve():
+            if ruta.name == "readme.md" and ruta.parent.parent.parent in raiz:
                 enlaces.append(ruta.parent.relative_to(DATOS.resolve()).as_posix())
     assert sorted(enlaces) == _paquetes()
 

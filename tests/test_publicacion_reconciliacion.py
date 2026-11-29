@@ -15,7 +15,7 @@ import pandas as pd
 import pytest
 
 from publicacion.municipios import DICCIONARIO
-from publicacion.paquetes import DATOS, MESES, PARQUET
+from publicacion.paquetes import APARTADOS, leer_archivo_interno, DATOS, MESES, PARQUET
 from publicacion.temas import ISO3
 
 TOTAL_FILAS = 56_434
@@ -63,7 +63,7 @@ def disco(temas) -> dict[str, pd.DataFrame]:
         rutas |= {t[0] for t in reg["terminos"]}
     rutas |= {f"comparativo_internacional/{n}" for n in PAQUETES_01.values()}
     rutas |= {f"recursos_policiales/{n}" for n in RECURSOS.values()}
-    return {r: pd.read_parquet(DATOS / r / "dataset.parquet") for r in rutas}
+    return {r: leer_archivo_interno(APARTADOS / r / "dataset.parquet") for r in rutas}
 
 
 def _codigo_municipio(dic: pd.DataFrame, dep: pd.Series, nombre: pd.Series) -> pd.Series:
@@ -113,7 +113,8 @@ def _esperado(o: pd.DataFrame, columnas, dic: pd.DataFrame) -> pd.DataFrame:
 def test_paquetes_en_disco_iguales_a_la_construccion(temas, disco) -> None:
     for ruta, p in temas["paquetes"].items():
         esperado = p.df.drop(columns="fila").reset_index(drop=True)
-        pd.testing.assert_frame_equal(disco[ruta].reset_index(drop=True), esperado, check_dtype=True, obj=ruta)
+        cols = sorted(esperado.columns)
+        pd.testing.assert_frame_equal(disco[ruta].reset_index(drop=True)[cols], esperado[cols], check_dtype=True, obj=ruta)
 
 
 def test_publicadas_coinciden_con_origen_por_fila(temas, disco, origen, dic) -> None:

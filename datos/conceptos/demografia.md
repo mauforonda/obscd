@@ -20,8 +20,8 @@ El sufijo del paquete dice de quién son las características: `_victima` (víct
 
 ## Sexo y grupo de edad
 
-- `categoria_padre` es el sexo (`Hombres`, `Mujeres`, `Indeterminado`) y `categoria` es el grupo de edad (`0 - 17`, `18 - 29`, …, `70 o más`, `Indeterminado`).
-- Algunos cuadros departamentales publican "Indeterminado" sin desglose de edad: `categoria_padre` nulo y `categoria = 'Indeterminado'`. Para la hoja nacional (Indeterminado, Indeterminado), agrupe por `coalesce(categoria_padre, 'Indeterminado')`. El `readme.md` de esos paquetes tiene la consulta.
+- `sexo` es el sexo (`Hombres`, `Mujeres`, `Indeterminado`) y `grupo_edad` es el grupo de edad (`0 - 17`, `18 - 29`, …, `70 o más`, `Indeterminado`).
+- Algunos cuadros departamentales publican "Indeterminado" sin desglose de edad: `sexo` nulo y `grupo_edad = 'Indeterminado'`. Para la hoja nacional (Indeterminado, Indeterminado), agrupe por `coalesce(sexo, 'Indeterminado')`. El `readme.md` de esos paquetes tiene la consulta.
 - `4.3.2.3` (feminicidios) es solo grupo de edad del sindicado: paquete `feminicidios_por_edad_sindicado`.
 - Algunos cuadros no consideran el sexo indeterminado (nota de la fuente).
 

@@ -7,7 +7,7 @@
     "url": "https://obscd.mingobierno.gob.bo/node/350",
     "archivos": [
       {
-        "path": "datos/*/*/datapackage.json (x-unidad, x-fuente.cuadros)"
+        "path": "datos/apartados/*/*/datapackage.json (x-unidad, x-fuente.cuadros)"
       },
       {
         "path": "mantenimiento/intermedios/dimensiones/dim_cuadros.parquet",

@@ -1,0 +1,91 @@
+{
+  "name": "servidores_por_habitante",
+  "title": "Servidores públicos policiales por habitante, por departamento (2024)",
+  "description": "Servidores públicos policiales por cada 1.000 habitantes, por departamento. Incluye el valor nacional.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "13",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "13.4.1.1"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "Nota:",
+      "texto": "Nota: A partir de la gestión 2024 el cálculo de la tasa se realizó de acuerdo a la población proyectada del INE, REV 2025.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "13.4.1.1"
+        ],
+        "cuadros": [
+          "13.4.1.1"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "La población usada es INE REV 2025. Hay quiebre de serie respecto de valores de años anteriores calculados con la población proyectada REV 2020.",
+      "aplica_a": {
+        "campo": "valor"
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "servidores_por_habitante",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3348,
+      "hash": "sha256:b09b37709614d8875904430ffa3f50d22433abd34fa0ce67867606bfe35d0b1f",
+      "x-policy": "allow_all",
+      "x-unidad": "Por 1000 habitantes",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00",
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "valor",
+            "type": "number",
+            "description": "Servidores policiales por 1.000 habitantes, en la unidad del paquete."
+          },
+          {
+            "name": "es_total",
+            "type": "boolean",
+            "description": "Verdadero en la fila nacional (departamento 00). No se suma con las demás filas."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

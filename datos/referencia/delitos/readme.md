@@ -24,7 +24,7 @@ lineage:
   transformations:
   - tool: src/publicacion/referencia.py
     type: python_script
-    hash: sha256:ba14642dbad9e9f2745423e53041116cad0f1b1ad28bb782750a46ce39999cd6
+    hash: sha256:74c9f76dcee5cf26c334c027d16c1ea988fedd974d79bf888a23b5aaf7b0c1b2
   version: 1.0.0
   updated_at: '2026-11-28T00:00:00Z'
 ---
@@ -68,10 +68,10 @@ GROUP BY categoria HAVING count(*) > 1 ORDER BY categoria;
 ### Unir un paquete por delito con la taxonomía
 
 ```sql
-SELECT DISTINCT p.categoria, d.delito, d.concepto_uri
-FROM 'datos/delitos_contra_la_vida/denuncias_por_delito/dataset.parquet' p
-JOIN 'datos/referencia/delitos/dataset.parquet' d USING (categoria)
-ORDER BY p.categoria;
+SELECT DISTINCT p.delito, d.delito AS concepto, d.concepto_uri
+FROM 'datos/apartados/delitos_contra_la_vida/denuncias_por_delito/dataset.parquet' p
+JOIN 'datos/referencia/delitos/dataset.parquet' d ON d.categoria = p.delito
+ORDER BY p.delito;
 ```
 
 ## De dónde viene

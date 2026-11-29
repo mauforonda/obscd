@@ -1,0 +1,101 @@
+{
+  "name": "denuncias_por_mes_nacional",
+  "title": "Número de denuncias de delitos contra la propiedad, por mes (total nacional)",
+  "description": "Número de denuncias de delitos contra la propiedad, por mes, a nivel nacional, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "09",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "9.1.1.4"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Incluye hurto, robo, robo agravado y abigeato, además de robo y robo agravado, de vehículos y motocicletas.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "9.1.1.4"
+        ],
+        "cuadros": [
+          "9.1.1.4"
+        ]
+      }
+    },
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "9.1.1.4"
+        ],
+        "cuadros": [
+          "9.1.1.4"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [
+    {
+      "texto": "La fuente no publica cuadros departamentales de Chuquisaca en el apartado 09. Por eso el cuadro nacional 9.1.1.4 no es la suma de `denuncias_por_mes` y se publica aparte. No lo sume con el paquete departamental.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "cuadros": [
+          "9.1.1.4"
+        ]
+      }
+    }
+  ],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_mes_nacional",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 3840,
+      "hash": "sha256:2c9a019f4f1b965af30ba57676f58080f1e9d522867740c96b272d28ae7abd68",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos. 00 = nacional.",
+            "constraints": {
+              "enum": [
+                "00"
+              ]
+            }
+          },
+          {
+            "name": "mes",
+            "type": "integer",
+            "description": "Mes del año, de 1 a 12."
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

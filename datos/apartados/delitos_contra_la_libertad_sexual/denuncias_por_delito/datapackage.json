@@ -1,0 +1,123 @@
+{
+  "name": "denuncias_por_delito",
+  "title": "Número de denuncias de delitos contra la libertad sexual, por tipo de delito",
+  "description": "Número de denuncias de delitos contra la libertad sexual, por tipo de delito, por departamento, en Bolivia (2019–2025).",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "05",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "5.2.1.1.2",
+      "5.2.2.1.2",
+      "5.2.3.1.2",
+      "5.2.4.1.2",
+      "5.2.5.1.2",
+      "5.2.6.1.2",
+      "5.2.7.1.2",
+      "5.2.8.1.2",
+      "5.2.9.1.2"
+    ],
+    "cuadros_derivados": [
+      "5.1.1.2"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(p)",
+      "texto": "(p): Preliminar",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "5.2.1.1.2",
+          "5.2.2.1.2",
+          "5.2.3.1.2",
+          "5.2.4.1.2",
+          "5.2.5.1.2",
+          "5.2.6.1.2",
+          "5.2.7.1.2",
+          "5.2.8.1.2",
+          "5.2.9.1.2"
+        ],
+        "cuadros": [
+          "5.2.1.1.2",
+          "5.2.2.1.2",
+          "5.2.3.1.2",
+          "5.2.4.1.2",
+          "5.2.5.1.2",
+          "5.2.6.1.2",
+          "5.2.7.1.2",
+          "5.2.8.1.2",
+          "5.2.9.1.2"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "x-preliminar": [
+    2025
+  ],
+  "resources": [
+    {
+      "name": "denuncias_por_delito",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 4967,
+      "hash": "sha256:b95257ef4cd235042ddc03e0c7afcebd0833b5c8c995ea45f1455d3dab6e4f6d",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de denuncias",
+      "schema": {
+        "fields": [
+          {
+            "name": "departamento",
+            "type": "string",
+            "description": "Código INE de departamento, 2 dígitos.",
+            "constraints": {
+              "enum": [
+                "01",
+                "02",
+                "03",
+                "04",
+                "05",
+                "06",
+                "07",
+                "08",
+                "09"
+              ]
+            }
+          },
+          {
+            "name": "delito",
+            "type": "string",
+            "description": "Etiqueta normalizada por el proyecto (sin marcas de nota). La etiqueta original está en mantenimiento/intermedios/.",
+            "constraints": {
+              "enum": [
+                "Abuso sexual",
+                "Acoso sexual",
+                "Corrupción de Niña, Niño o Adolescente",
+                "Estupro",
+                "Violación",
+                "Violación de infante, niña, niño o adolescente"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "denuncias",
+            "type": "integer",
+            "description": "Número de denuncias."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

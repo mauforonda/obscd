@@ -25,7 +25,7 @@ from pathlib import Path
 
 import yaml
 
-from publicacion.paquetes import DATOS, FUENTE_URL, ROOT
+from publicacion.paquetes import APARTADOS, DATOS, FUENTE_URL, ROOT, datapackages_publicados
 from publicacion.temas import TEMAS
 
 LLMS = ROOT / "llms.txt"
@@ -78,7 +78,7 @@ def _linea(texto: str) -> str:
 def paquetes() -> dict[str, list[dict]]:
     """Carpeta (tema o `referencia`) → paquetes, por nombre de carpeta. Cada paquete: name, title, description, unidad."""
     salida: dict[str, list[dict]] = {}
-    for dp in sorted(DATOS.glob("*/*/datapackage.json")):
+    for dp in datapackages_publicados():
         pkg = json.loads(dp.read_text(encoding="utf-8"))
         carpeta = dp.parent.parent.name
         assert pkg["name"] == dp.parent.name, f"{dp}: name distinto de la carpeta"
@@ -138,8 +138,8 @@ def _index_tema(titulo: str, apartado: str, lista: list[dict]) -> str:
         "`datapackage.json` y `dataset.parquet`.\n\n"
         "| Paquete | Qué mide | Unidad |\n| --- | --- | --- |\n"
         f"{filas}\n\n"
-        "Volver al [catálogo](../index.md). Conceptos: [conceptos](../conceptos/index.md). "
-        "Metodología: [docs/metodologia.md](../../docs/metodologia.md).\n\n"
+        "Volver al [catálogo](../../index.md). Conceptos: [conceptos](../../conceptos/index.md). "
+        "Metodología: [docs/metodologia.md](../../../docs/metodologia.md).\n\n"
         + _aviso()
     )
 
@@ -177,7 +177,7 @@ def _index_raiz(
 ) -> str:
     total = sum(len(por_carpeta[c]) for _, c, _ in lista_temas)
     filas = "\n".join(
-        f"| {num} | [{titulo}]({carpeta}/index.md) | {len(por_carpeta[carpeta])} |"
+        f"| {num} | [{titulo}](apartados/{carpeta}/index.md) | {len(por_carpeta[carpeta])} |"
         for num, carpeta, titulo in lista_temas
     )
     docs = "\n".join(f"* [{t}](../{a}) - {d}" for a, t, d in DOCUMENTOS)
@@ -233,7 +233,7 @@ def _llms(
     for num, carpeta, titulo in lista_temas:
         partes += ["", f"## {titulo} (apartado {num})", ""]
         partes += [
-            f"- [{p['carpeta']}](datos/{carpeta}/{p['carpeta']}/readme.md): {p['description']}"
+            f"- [{p['carpeta']}](datos/apartados/{carpeta}/{p['carpeta']}/readme.md): {p['description']}"
             for p in por_carpeta[carpeta]
         ]
     partes += ["", "## Tablas de referencia", ""]
@@ -256,7 +256,7 @@ def construir() -> dict[str, int]:
     lista_temas = temas(por_carpeta)
     lista_conceptos = conceptos()
     for num, carpeta, titulo in lista_temas:
-        (DATOS / carpeta / "index.md").write_text(
+        (APARTADOS / carpeta / "index.md").write_text(
             _index_tema(titulo, num, por_carpeta[carpeta]), encoding="utf-8"
         )
     (DATOS / REFERENCIA / "index.md").write_text(

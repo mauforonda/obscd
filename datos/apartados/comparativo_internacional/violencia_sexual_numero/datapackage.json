@@ -1,0 +1,114 @@
+{
+  "name": "violencia_sexual_numero",
+  "title": "Violencia sexual por país (número de casos)",
+  "description": "Número de casos de violencia sexual por país de América Latina y el Caribe.",
+  "version": "1.0.0",
+  "x-fuente": {
+    "apartado": "01",
+    "url": "https://obscd.mingobierno.gob.bo/node/350",
+    "cuadros": [
+      "1.1.3"
+    ]
+  },
+  "x-definiciones": [
+    {
+      "marca": "(1)",
+      "texto": "(1): Comprende los delitos de violación con uso de fuerza, violación sin uso de fuerza, violación por presunción legal, otras formas de violación, agresión sexual física, agresión sexual no física, otras actos de agresión sexual no clasificados en otra parte.",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "1.1.3"
+        ],
+        "cuadros": [
+          "1.1.3"
+        ]
+      }
+    },
+    {
+      "marca": "(*)",
+      "texto": "(*): Comprende los delitos de abuso sexual, acoso sexual, estupro, violación, violación de infante, niño, niña o adolescente y corrupción de niña, niño o adolescente.",
+      "aplica_a": {
+        "campo": "pais",
+        "valores": [
+          "BOL"
+        ],
+        "cuadros": [
+          "1.1.3"
+        ]
+      }
+    },
+    {
+      "marca": "Nota:",
+      "texto": "Nota: La información corresponde a los datos más actualizados disponibles por la UNODC",
+      "aplica_a": {
+        "campo": "cuadro",
+        "valores": [
+          "1.1.3"
+        ],
+        "cuadros": [
+          "1.1.3"
+        ]
+      }
+    }
+  ],
+  "x-observaciones": [],
+  "resources": [
+    {
+      "name": "violencia_sexual_numero",
+      "path": "dataset.parquet",
+      "format": "parquet",
+      "mediatype": "application/vnd.apache.parquet",
+      "bytes": 2906,
+      "hash": "sha256:c3920c3f41eb604f271a7d8fbe5df6ecba261e50ed3f72462d9b0933c3f8df21",
+      "x-policy": "allow_all",
+      "x-unidad": "Número de casos",
+      "schema": {
+        "fields": [
+          {
+            "name": "pais",
+            "type": "string",
+            "description": "Código ISO 3166-1 alfa-3 del país.",
+            "constraints": {
+              "enum": [
+                "ARG",
+                "ATG",
+                "BOL",
+                "BRA",
+                "BRB",
+                "COL",
+                "CRI",
+                "DMA",
+                "ECU",
+                "GTM",
+                "GUY",
+                "HND",
+                "JAM",
+                "KNA",
+                "MEX",
+                "PAN",
+                "PRY",
+                "URY",
+                "VCT"
+              ]
+            }
+          },
+          {
+            "name": "anio",
+            "type": "integer",
+            "description": "Año de la observación."
+          },
+          {
+            "name": "valor",
+            "type": "integer",
+            "description": "Valor publicado en la unidad del paquete."
+          },
+          {
+            "name": "cuadro",
+            "type": "string",
+            "description": "Código del cuadro de origen en la fuente."
+          }
+        ]
+      }
+    }
+  ]
+}

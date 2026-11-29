@@ -14,11 +14,11 @@ import duckdb
 import pandas as pd
 
 from publicacion.municipios import DICCIONARIO, filas_municipales
-from publicacion.paquetes import DATOS, PARQUET
+from publicacion.paquetes import APARTADOS, leer_archivo_interno, DATOS, PARQUET
 from publicacion.temas import filas_mes
 
-PUB_MUN = DATOS / "avasallamientos" / "denuncias_por_municipio" / "dataset.parquet"
-PUB_MES = DATOS / "avasallamientos" / "denuncias_por_mes" / "dataset.parquet"
+PUB_MUN = APARTADOS / "avasallamientos" / "denuncias_por_municipio" / "dataset.parquet"
+PUB_MES = APARTADOS / "avasallamientos" / "denuncias_por_mes" / "dataset.parquet"
 
 DEPTOS = {
     "Chuquisaca": "01", "La Paz": "02", "Cochabamba": "03", "Oruro": "04", "Potosí": "05",
@@ -44,7 +44,7 @@ def test_apartado_tiene_567_filas() -> None:
 def test_publicados_municipales_coinciden_fila_a_fila() -> None:
     crudo = _crudo()
     esperado = filas_municipales()
-    pub = pd.read_parquet(PUB_MUN)
+    pub = leer_archivo_interno(PUB_MUN)
     assert len(pub) == len(esperado) == 266
     clave = ["cuadro", "anio", "departamento", "municipio"]
     cruce = pub.merge(esperado, on=clave, suffixes=("_pub", "_esp"), validate="1:1")
@@ -60,7 +60,7 @@ def test_publicados_municipales_coinciden_fila_a_fila() -> None:
 
 def test_publicados_mes_coinciden_mes_a_mes() -> None:
     crudo = _crudo()
-    pub = pd.read_parquet(PUB_MES)
+    pub = leer_archivo_interno(PUB_MES)
     esperado = filas_mes()
     assert len(pub) == len(esperado) == 84
     cruce = pub.merge(esperado, on=["anio", "mes"], suffixes=("_pub", "_esp"), validate="1:1")
@@ -74,7 +74,7 @@ def test_publicados_mes_coinciden_mes_a_mes() -> None:
 def test_departamento_derivable_de_municipios() -> None:
     crudo = _crudo()
     dep = crudo[(crudo.cuadro == "11.1.1.1") & ~crudo.es_total]
-    pub = pd.read_parquet(PUB_MUN)
+    pub = leer_archivo_interno(PUB_MUN)
     assert len(dep) == 63
     for fila in dep.itertuples():
         codigo = DEPTOS[fila.nombre]
@@ -86,7 +86,7 @@ def test_capital_coincide_con_municipio_publicado() -> None:
     crudo = _crudo()
     capitales = crudo[(crudo.cuadro == "11.1.1.2") & ~crudo.es_total]
     dic = pd.read_csv(DICCIONARIO, dtype=str)
-    pub = pd.read_parquet(PUB_MUN)
+    pub = leer_archivo_interno(PUB_MUN)
     assert len(capitales) == 70
     for fila in capitales.itertuples():
         candidatos = dic[dic.municipio_obscd == fila.nombre]
@@ -99,8 +99,8 @@ def test_capital_coincide_con_municipio_publicado() -> None:
 
 def test_totales_derivan_de_detalle_y_meses() -> None:
     crudo = _crudo()
-    pub_mun = pd.read_parquet(PUB_MUN)
-    pub_mes = pd.read_parquet(PUB_MES)
+    pub_mun = leer_archivo_interno(PUB_MUN)
+    pub_mes = leer_archivo_interno(PUB_MES)
     totales = crudo[crudo.es_total]
     assert len(totales) == 84
     tot_11_2 = totales[totales.cuadro.str.startswith("11.2")]
@@ -113,7 +113,7 @@ def test_totales_derivan_de_detalle_y_meses() -> None:
 
 
 def test_departamento_es_prefijo_del_municipio() -> None:
-    pub = pd.read_parquet(PUB_MUN)
+    pub = leer_archivo_interno(PUB_MUN)
     assert (pub.municipio.str[:2] == pub.departamento).all()
 
 

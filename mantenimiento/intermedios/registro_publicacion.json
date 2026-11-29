@@ -1,0 +1,735 @@
+{
+  "preliminar": {
+    "alta_connotacion_social/densidad_100km2_por_capital": [
+      2025
+    ],
+    "alta_connotacion_social/densidad_100km2_por_departamento": [
+      2025
+    ],
+    "alta_connotacion_social/densidad_100km2_por_grupo_de_delitos": [
+      2025
+    ],
+    "alta_connotacion_social/denuncias_por_capital": [
+      2025
+    ],
+    "alta_connotacion_social/denuncias_por_departamento": [
+      2025
+    ],
+    "alta_connotacion_social/denuncias_por_grupo_de_delitos": [
+      2025
+    ],
+    "alta_connotacion_social/tasa_100k_por_capital": [
+      2025
+    ],
+    "alta_connotacion_social/tasa_100k_por_departamento": [
+      2025
+    ],
+    "alta_connotacion_social/tasa_100k_por_grupo_de_delitos": [
+      2025
+    ],
+    "armas_de_fuego/densidad_1000km2_por_departamento": [
+      2025
+    ],
+    "armas_de_fuego/densidad_100km2_por_capital": [
+      2025
+    ],
+    "armas_de_fuego/denuncias_por_delito": [
+      2025
+    ],
+    "armas_de_fuego/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "armas_de_fuego/denuncias_por_mes": [
+      2025
+    ],
+    "armas_de_fuego/denuncias_por_municipio": [
+      2025
+    ],
+    "avasallamientos/densidad_1000km2_por_departamento": [
+      2025
+    ],
+    "avasallamientos/denuncias_por_mes": [
+      2025
+    ],
+    "avasallamientos/denuncias_por_municipio": [
+      2025
+    ],
+    "comparativo_internacional/homicidio_intencional_numero": [],
+    "comparativo_internacional/homicidio_intencional_tasa_100k": [],
+    "comparativo_internacional/trata_personas_numero": [],
+    "comparativo_internacional/violencia_sexual_numero": [],
+    "comparativo_internacional/violencia_sexual_tasa_100k": [],
+    "delitos_contra_la_libertad/densidad_1000km2_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_libertad/densidad_100km2_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_mes": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_municipio": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_sexo_y_edad_sindicado": [
+      2025
+    ],
+    "delitos_contra_la_libertad/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_la_libertad/tasa_100k_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_libertad/tasa_100k_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_libertad/tasa_100k_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/densidad_100km2_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/densidad_100km2_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_mes": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_municipio": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_sexo_y_edad_sindicado": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/denuncias_por_temperancia_victima": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/densidad_100km2_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/densidad_100km2_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_delito_nacional": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_dia_semana_y_hora_nacional": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_mes": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_mes_nacional": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_municipio": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_la_propiedad/denuncias_por_sexo_y_edad_victima_nacional": [
+      2025
+    ],
+    "delitos_contra_la_vida/densidad_1000km2_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_vida/densidad_100km2_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_mes": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_municipio": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_la_vida/denuncias_por_temperancia_victima": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_edad_sindicado": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_mes": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_temperancia_sindicado": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_por_temperancia_victima": [
+      2025
+    ],
+    "delitos_contra_la_vida/feminicidios_tasa_100k_por_departamento": [
+      2025
+    ],
+    "delitos_contra_la_vida/tasa_100k_por_capital": [
+      2025
+    ],
+    "delitos_contra_la_vida/tasa_100k_por_delito": [
+      2025
+    ],
+    "delitos_contra_la_vida/tasa_100k_por_departamento": [
+      2025
+    ],
+    "delitos_contra_las_personas/densidad_100km2_por_capital": [
+      2025
+    ],
+    "delitos_contra_las_personas/densidad_100km2_por_departamento": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_delito": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_mes": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_municipio": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_sexo_y_edad_sindicado": [
+      2025
+    ],
+    "delitos_contra_las_personas/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "delitos_contra_las_personas/tasa_100k_por_delito": [
+      2025
+    ],
+    "delitos_contra_las_personas/tasa_100k_por_departamento": [
+      2025
+    ],
+    "otros_delitos/denuncias_por_delito": [
+      2025
+    ],
+    "recursos_policiales/habitantes_por_infraestructura": [],
+    "recursos_policiales/servidores_por_habitante": [],
+    "recursos_policiales/servidores_por_km2": [],
+    "recursos_policiales/superficie_por_infraestructura": [],
+    "trata_personas/densidad_1000km2_por_departamento": [
+      2025
+    ],
+    "trata_personas/densidad_100km2_por_capital": [
+      2025
+    ],
+    "trata_personas/denuncias_por_delito": [
+      2025
+    ],
+    "trata_personas/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "trata_personas/denuncias_por_mes": [
+      2025
+    ],
+    "trata_personas/denuncias_por_municipio": [
+      2025
+    ],
+    "trata_personas/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "trata_personas/tasa_100k_por_capital": [
+      2025
+    ],
+    "trata_personas/tasa_100k_por_delito": [
+      2025
+    ],
+    "trata_personas/tasa_100k_por_departamento": [
+      2025
+    ],
+    "violencia_familiar/densidad_100km2_por_capital": [
+      2025
+    ],
+    "violencia_familiar/densidad_100km2_por_departamento": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_dia_semana_y_hora": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_mes": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_municipio": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_relacion_con_agresor_victima": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_sexo_y_edad_sindicado": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_sexo_y_edad_victima": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_temperancia_sindicado": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_temperancia_victima": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_tipo_de_violencia": [
+      2025
+    ],
+    "violencia_familiar/denuncias_por_tipo_de_violencia_nacional": [
+      2025
+    ],
+    "violencia_familiar/tasa_100k_por_capital": [
+      2025
+    ],
+    "violencia_familiar/tasa_100k_por_departamento": [
+      2025
+    ]
+  },
+  "renombres": {
+    "alta_connotacion_social/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "alta_connotacion_social/densidad_100km2_por_departamento": {
+      "densidad_100km2": "valor"
+    },
+    "alta_connotacion_social/densidad_100km2_por_grupo_de_delitos": {
+      "densidad_100km2": "valor",
+      "grupo_delito": "categoria"
+    },
+    "alta_connotacion_social/denuncias_por_capital": {
+      "denuncias": "valor"
+    },
+    "alta_connotacion_social/denuncias_por_departamento": {
+      "denuncias": "valor"
+    },
+    "alta_connotacion_social/denuncias_por_grupo_de_delitos": {
+      "denuncias": "valor",
+      "grupo_delito": "categoria"
+    },
+    "alta_connotacion_social/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "alta_connotacion_social/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "alta_connotacion_social/tasa_100k_por_grupo_de_delitos": {
+      "grupo_delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "armas_de_fuego/densidad_1000km2_por_departamento": {
+      "densidad_1000km2": "valor"
+    },
+    "armas_de_fuego/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "armas_de_fuego/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "armas_de_fuego/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "armas_de_fuego/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "armas_de_fuego/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "avasallamientos/densidad_1000km2_por_departamento": {
+      "densidad_1000km2": "valor"
+    },
+    "avasallamientos/denuncias_por_mes": {},
+    "avasallamientos/denuncias_por_municipio": {},
+    "comparativo_internacional/homicidio_intencional_numero": {},
+    "comparativo_internacional/homicidio_intencional_tasa_100k": {},
+    "comparativo_internacional/trata_personas_numero": {},
+    "comparativo_internacional/violencia_sexual_numero": {},
+    "comparativo_internacional/violencia_sexual_tasa_100k": {},
+    "delitos_contra_la_libertad/densidad_1000km2_por_departamento": {
+      "densidad_1000km2": "valor"
+    },
+    "delitos_contra_la_libertad/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_libertad/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_libertad/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad/denuncias_por_sexo_y_edad_sindicado": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_libertad/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_libertad/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_libertad/tasa_100k_por_delito": {
+      "delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_libertad/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/densidad_100km2_por_departamento": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_sexo_y_edad_sindicado": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_libertad_sexual/denuncias_por_temperancia_victima": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_delito": {
+      "delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_libertad_sexual/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_propiedad/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_propiedad/densidad_100km2_por_departamento": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_capital": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_delito_nacional": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_departamento": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_dia_semana_y_hora_nacional": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_mes_nacional": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_propiedad/denuncias_por_sexo_y_edad_victima_nacional": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_vida/densidad_1000km2_por_departamento": {
+      "densidad_1000km2": "valor"
+    },
+    "delitos_contra_la_vida/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_la_vida/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_vida/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_vida/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_vida/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_vida/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_vida/denuncias_por_temperancia_victima": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "delitos_contra_la_vida/feminicidios_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_la_vida/feminicidios_por_edad_sindicado": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_vida/feminicidios_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_la_vida/feminicidios_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_la_vida/feminicidios_por_temperancia_sindicado": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "delitos_contra_la_vida/feminicidios_por_temperancia_victima": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "delitos_contra_la_vida/feminicidios_tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_vida/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_vida/tasa_100k_por_delito": {
+      "delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_la_vida/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_las_personas/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_las_personas/densidad_100km2_por_departamento": {
+      "densidad_100km2": "valor"
+    },
+    "delitos_contra_las_personas/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "delitos_contra_las_personas/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "delitos_contra_las_personas/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_las_personas/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "delitos_contra_las_personas/denuncias_por_sexo_y_edad_sindicado": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_las_personas/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "delitos_contra_las_personas/tasa_100k_por_delito": {
+      "delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "delitos_contra_las_personas/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "otros_delitos/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor",
+      "grupo_delito": "categoria_padre"
+    },
+    "recursos_policiales/habitantes_por_infraestructura": {},
+    "recursos_policiales/servidores_por_habitante": {},
+    "recursos_policiales/servidores_por_km2": {},
+    "recursos_policiales/superficie_por_infraestructura": {},
+    "trata_personas/densidad_1000km2_por_departamento": {
+      "densidad_1000km2": "valor"
+    },
+    "trata_personas/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "trata_personas/denuncias_por_delito": {
+      "delito": "categoria",
+      "denuncias": "valor"
+    },
+    "trata_personas/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "trata_personas/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "trata_personas/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "trata_personas/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "trata_personas/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "trata_personas/tasa_100k_por_delito": {
+      "delito": "categoria",
+      "tasa_100k": "valor"
+    },
+    "trata_personas/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    },
+    "violencia_familiar/densidad_100km2_por_capital": {
+      "densidad_100km2": "valor"
+    },
+    "violencia_familiar/densidad_100km2_por_departamento": {
+      "densidad_100km2": "valor"
+    },
+    "violencia_familiar/denuncias_por_dia_semana_y_hora": {
+      "denuncias": "valor",
+      "dia_semana": "categoria_padre",
+      "hora": "categoria"
+    },
+    "violencia_familiar/denuncias_por_mes": {
+      "denuncias": "valor"
+    },
+    "violencia_familiar/denuncias_por_municipio": {
+      "denuncias": "valor"
+    },
+    "violencia_familiar/denuncias_por_relacion_con_agresor_victima": {
+      "denuncias": "valor",
+      "relacion_agresor": "categoria"
+    },
+    "violencia_familiar/denuncias_por_sexo_y_edad_sindicado": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "violencia_familiar/denuncias_por_sexo_y_edad_victima": {
+      "denuncias": "valor",
+      "grupo_edad": "categoria",
+      "sexo": "categoria_padre"
+    },
+    "violencia_familiar/denuncias_por_temperancia_sindicado": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "violencia_familiar/denuncias_por_temperancia_victima": {
+      "denuncias": "valor",
+      "temperancia": "categoria"
+    },
+    "violencia_familiar/denuncias_por_tipo_de_violencia": {
+      "denuncias": "valor",
+      "tipo_violencia": "categoria"
+    },
+    "violencia_familiar/denuncias_por_tipo_de_violencia_nacional": {
+      "denuncias": "valor",
+      "tipo_violencia": "categoria"
+    },
+    "violencia_familiar/tasa_100k_por_capital": {
+      "tasa_100k": "valor"
+    },
+    "violencia_familiar/tasa_100k_por_departamento": {
+      "tasa_100k": "valor"
+    }
+  }
+}

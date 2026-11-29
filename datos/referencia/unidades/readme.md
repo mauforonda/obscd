@@ -24,7 +24,7 @@ lineage:
   transformations:
   - tool: src/publicacion/referencia.py
     type: python_script
-    hash: sha256:ba14642dbad9e9f2745423e53041116cad0f1b1ad28bb782750a46ce39999cd6
+    hash: sha256:74c9f76dcee5cf26c334c027d16c1ea988fedd974d79bf888a23b5aaf7b0c1b2
   version: 1.0.0
   updated_at: '2026-11-28T00:00:00Z'
 ---
